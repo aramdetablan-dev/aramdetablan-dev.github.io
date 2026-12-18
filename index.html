@@ -43,7 +43,7 @@
       "telephone": "+63-946-465-3415",
       "address": {"@type": "PostalAddress", "addressLocality": "Imus", "addressRegion": "Cavite", "addressCountry": "PH"},
       "alumniOf": {"@type": "CollegeOrUniversity", "name": "Cavite State University"},
-      "knowsAbout": ["WordPress", "WooCommerce", "Shopify", "Webflow", "Squarespace", "ClickFunnels", "Custom WordPress plugins", "Custom Shopify widgets", "Website redesign", "Responsive web design", "E-commerce development", "Custom CMS development"],
+      "knowsAbout": ["WordPress", "WooCommerce", "Shopify", "Webflow", "Squarespace", "ClickFunnels", "Custom WordPress plugins", "Custom Shopify widgets", "Website redesign", "Responsive web design", "E-commerce development", "Custom CMS development", "AI-assisted development", "AI chatbot integration"],
       "sameAs": ["https://facebook.com/ruvsen"]
     },
     {
@@ -272,7 +272,20 @@
   .edu span{display:block;font-weight:400;color:var(--muted);font-size:15px;margin-top:2px}
 
   /* skills */
-  .skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,4vw,64px)}
+  .skill-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(32px,4vw,64px)}
+
+  /* how I use AI */
+  #ai{background:#E6E7F0}
+  .ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px)}
+  .ai-card{background:#fff;border-radius:18px;padding:clamp(24px,2.4vw,34px);display:flex;flex-direction:column;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+  .ai-card .num{font-variation-settings:var(--narrow);font-weight:850;font-size:clamp(40px,4vw,64px);line-height:.8;color:var(--blue)}
+  .ai-card h3{margin-top:20px;font-size:clamp(20px,1.6vw,24px);font-weight:650;letter-spacing:-.01em;line-height:1.2}
+  .ai-card p{margin-top:10px;color:var(--muted);flex:1}
+  .ai-card .tags{margin-top:20px}
+  .ai-card .tags li{border-color:var(--line);color:var(--blue)}
+  .ai-note{margin-top:clamp(28px,3vw,44px);max-width:62ch;font-size:clamp(17px,1.4vw,20px)}
+  .ai-note b{color:var(--blue)}
+  @media (hover:hover){.ai-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(21,22,47,.12)}}
   .skill-cols h3{font-size:15px;font-weight:600;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:6px}
   .skill-cols ul{list-style:none}
   .skill-cols li{padding:14px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.4vw,20px)}
@@ -844,7 +857,7 @@
     .job{grid-template-columns:1fr 1.6fr}
     .job .where{grid-column:2;text-align:left;margin-top:-14px}
     .steps{grid-template-columns:1fr 1fr;row-gap:48px}
-    .skill-cols{grid-template-columns:1fr 1fr}
+    .skill-cols,.ai-grid{grid-template-columns:1fr 1fr}
     .planner{grid-template-columns:1fr}
     .pl-out{position:relative;top:0}
     .badge{display:none}
@@ -865,7 +878,7 @@
     .sec-head{flex-direction:column;align-items:flex-start}
     .job{grid-template-columns:1fr;gap:6px}
     .job .where{grid-column:1;margin-top:0}
-    .edu,.skill-cols,.contact-list,.steps{grid-template-columns:1fr}
+    .edu,.skill-cols,.ai-grid,.contact-list,.steps{grid-template-columns:1fr}
     .facts div{grid-template-columns:110px 1fr}
     footer{flex-direction:column}
     .mail-row{flex-direction:column;align-items:flex-start;gap:20px}
@@ -980,7 +993,7 @@
         </dl>
         <div class="stats" id="stats">
           <div class="stat"><b data-to="6">6</b><span>years building client websites</span></div>
-          <div class="stat"><b data-to="sites">10</b><span>live sites you can open below</span></div>
+          <div class="stat"><b data-to="sites">9</b><span>live sites you can open below</span></div>
           <div class="stat"><b data-to="4">4</b><span>development teams worked with</span></div>
           <div class="stat"><b data-to="6">6</b><span>platforms I build on</span></div>
         </div>
@@ -1044,7 +1057,7 @@
     <div class="work-pin" id="workPin">
       <div class="sec-head">
         <h2 id="work-title" class="sec-title display">Live sites</h2>
-        <p class="sec-note">Ten websites I've built that are live today. Open any of them to see the real thing.</p>
+        <p class="sec-note">Nine websites I've built that are live today. Open any of them to see the real thing.</p>
       </div>
       <div class="track" id="track">
         <a class="site" href="https://www.atlantishotel.com/" target="_blank" rel="noopener" data-cursor="Visit">
@@ -1075,10 +1088,6 @@
           <div class="frame"><div class="bar"><i></i><i></i><i></i><span>touchestudio.com</span></div><div class="shot" data-name="Touche Studio"><img data-url="https://touchestudio.com/" data-prefer="mshots,thum" alt="Touche Studio website built by Aram Detablan" width="1280" height="800"></div></div>
           <div class="site-meta"><div><h3>Touche Studio</h3><p>Studio website</p></div><span class="open">Open site</span></div>
         </a>
-        <a class="site" href="https://smartmfg.io/" target="_blank" rel="noopener" data-cursor="Visit">
-          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>smartmfg.io</span></div><div class="shot" data-name="SmartMFG"><img data-url="https://smartmfg.io/" data-prefer="mshots,thum" alt="SmartMFG website built by Aram Detablan" width="1280" height="800"></div></div>
-          <div class="site-meta"><div><h3>SmartMFG</h3><p>Manufacturing technology</p></div><span class="open">Open site</span></div>
-        </a>
         <a class="site" href="https://hedgehogsvsfoxes.com/" target="_blank" rel="noopener" data-cursor="Visit">
           <div class="frame"><div class="bar"><i></i><i></i><i></i><span>hedgehogsvsfoxes.com</span></div><div class="shot" data-name="Hedgehogs vs Foxes"><img data-url="https://hedgehogsvsfoxes.com/" data-prefer="mshots,thum" alt="Hedgehogs vs Foxes website built by Aram Detablan" width="1280" height="800"></div></div>
           <div class="site-meta"><div><h3>Hedgehogs vs Foxes</h3><p>Brand website</p></div><span class="open">Open site</span></div>
@@ -1089,7 +1098,7 @@
         </a>
       </div>
       <div class="work-foot" aria-hidden="true">
-        <span class="work-count"><b id="workIdx">01</b> / <span id="workTotal">10</span></span>
+        <span class="work-count"><b id="workIdx">01</b> / <span id="workTotal">09</span></span>
         <div class="progress"><b id="progress"></b></div>
         <span class="work-name" id="workName"><span>Atlantis Hotel</span></span>
       </div>
@@ -1386,7 +1395,25 @@
         <h3>Design and delivery</h3>
         <ul><li>Website replication and redesign</li><li>Responsive web design</li><li>Web design and user experience</li><li>E-commerce and online store builds</li></ul>
       </div>
+      <div>
+        <h3>AI tools</h3>
+        <ul><li>Claude Code and ChatGPT</li><li>AI pair programming and code review</li><li>Prompt writing for code and content</li><li>AI chatbots and assistants for websites</li><li>Automating repetitive build tasks</li></ul>
+      </div>
     </div>
+  </section>
+
+  <section id="ai" class="wrap" aria-labelledby="ai-title">
+    <div class="sec-head">
+      <h2 id="ai-title" class="sec-title display">How I use AI</h2>
+      <p class="sec-note">AI makes me faster, not careless. It handles the repetitive parts so more of your budget goes into design, testing and the details that matter.</p>
+    </div>
+    <div class="ai-grid">
+      <article class="ai-card"><span class="num">01</span><h3>Faster builds</h3><p>I use AI to scaffold layouts, components and plugin boilerplate, then shape and refine the result by hand. Projects reach a preview link sooner.</p><ul class="tags"><li>Claude Code</li><li>Scaffolding</li></ul></article>
+      <article class="ai-card"><span class="num">02</span><h3>A second pair of eyes</h3><p>Before you see a page, AI helps me review the code for bugs, accessibility gaps and slow-loading parts, on top of my own testing on real devices.</p><ul class="tags"><li>Code review</li><li>Accessibility</li><li>Speed</li></ul></article>
+      <article class="ai-card"><span class="num">03</span><h3>Content and SEO drafts</h3><p>Placeholder copy, image alt text and meta descriptions drafted with AI give you a starting point to edit and approve, instead of a blank page.</p><ul class="tags"><li>ChatGPT</li><li>SEO</li><li>Alt text</li></ul></article>
+      <article class="ai-card"><span class="num">04</span><h3>AI features for your site</h3><p>Chat assistants that answer customer questions, smarter product search and form automation, connected to your WordPress or Shopify site.</p><ul class="tags"><li>Chatbots</li><li>AI APIs</li><li>Automation</li></ul></article>
+    </div>
+    <p class="ai-note"><b>My rule:</b> every line AI suggests is read, tested and owned by me, and your private data never goes into an AI tool without your OK.</p>
   </section>
 
   <section id="faq" class="wrap" aria-labelledby="faq-title">
@@ -1397,6 +1424,7 @@
         <details><summary>Can you redesign or rebuild my existing website?<i aria-hidden="true"></i></summary><p class="ans">Yes. Redesigning outdated sites and replicating existing sites on a new platform is a big part of my work.</p></details>
         <details><summary>Do you work with clients outside the Philippines?<i aria-hidden="true"></i></summary><p class="ans">Yes. I've worked with development teams in Cavite, Makati and Singapore, and I work with clients across time zones.</p></details>
         <details><summary>How do we get started?<i aria-hidden="true"></i></summary><p class="ans">Email me a short note about your business, the site you need and any examples you like. I'll reply with questions and next steps.</p></details>
+        <details><summary>Do you use AI in your work?<i aria-hidden="true"></i></summary><p class="ans">Yes, to build faster and review code more thoroughly. I check and test everything it produces myself, and I can also add AI features like a chat assistant to your site.</p></details>
       </div>
     </div>
   </section>
@@ -2584,7 +2612,7 @@
     };
     [['Top','#top','Back to the start'],['About','#about','Who I am'],['Services','#services','What I build'],['Live sites','#work','Sites I\'ve built'],
      ['Playground','#playground','Interactive demos'],['Process','#process','How a project runs'],['Experience','#experience','Where I\'ve worked'],
-     ['Skills','#skills','What I build with'],['FAQ','#faq','Questions clients ask'],['Contact','#contact','Get in touch']].forEach(function(s){
+     ['Skills','#skills','What I build with'],['AI','#ai','How I use AI'],['FAQ','#faq','Questions clients ask'],['Contact','#contact','Get in touch']].forEach(function(s){
       items.push({g:'Go to', t:s[0], d:s[2], i:'go', run:function(){ goTo($(s[1])); }});
     });
     items.push(
