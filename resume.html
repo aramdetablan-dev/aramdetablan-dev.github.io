@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume | Aram Detablan, Web Developer &amp; Software Engineer</title>
+<meta name="description" content="Resume of Aram Detablan, web developer and software engineer in Imus, Cavite, Philippines. WordPress, Shopify, Webflow, custom systems and AI-assisted development.">
+<meta name="author" content="Aram Detablan">
+<meta name="theme-color" content="#2430E8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232430E8'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='white'%3EAD%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Archivo (SIL Open Font License), served with the site so it works offline and in print */
+  @font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("fonts/archivo-latin.woff2") format("woff2")}
+  :root{--blue:#2430E8;--ink:#15162F;--muted:#5E6182;--side:#F1F1F6;--line:rgba(21,22,47,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#D9DAE6}
+  body{font-family:"Archivo",system-ui,sans-serif;color:var(--ink);font-size:9.6pt;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+
+  /* toolbar (screen only) */
+  .bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(12px,3vw,32px);background:rgba(21,22,47,.92);color:#fff;backdrop-filter:blur(10px);font-size:14px}
+  .bar a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-weight:600}
+  .bar .back:hover{background:rgba(255,255,255,.1)}
+  .bar .acts{display:flex;gap:8px}
+  .bar .pdf{background:#fff;color:var(--blue)}
+  .bar .pdf:hover{background:#C9CBFF}
+  .bar button{font:inherit;font-weight:600;color:#fff;background:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;cursor:pointer}
+  .bar button:hover{border-color:#fff}
+  .bar a,.bar button{white-space:nowrap}
+  @media (max-width:520px){.bar{font-size:13px;padding:10px 12px}.bar a{padding:8px 12px}.bar button{display:none}}
+  .bar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* the A4 sheet */
+  .sheet{width:210mm;min-height:297mm;margin:28px auto;background:#fff;display:grid;grid-template-columns:72mm 1fr;box-shadow:0 20px 60px rgba(21,22,47,.18)}
+  .side{background:var(--side);padding:12mm 8mm 10mm 9mm}
+  .main{padding:16mm 12mm 12mm 11mm}
+  .photo{display:block;width:38mm;height:38mm;border-radius:50%;object-fit:cover;object-position:50% 18%;margin:0 auto 7mm;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--blue)}
+  .pill{display:block;text-align:center;background:var(--ink);color:#fff;border-radius:999px;padding:1.8mm 0;font-weight:750;font-size:9.6pt;letter-spacing:.08em;text-transform:uppercase;margin:0 0 3.2mm}
+  .side section+section{margin-top:5.5mm}
+  .contact li{display:flex;align-items:center;gap:2.6mm;margin-bottom:1.8mm;font-size:8.8pt;word-break:break-word}
+  .contact svg{flex:none;width:3.6mm;height:3.6mm;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .edu div+div{margin-top:2.6mm}
+  .edu h3{font-size:10pt;font-weight:700}
+  .edu p{font-weight:600;font-size:9pt}
+  .edu span{color:var(--muted);font-size:8.6pt}
+  .sk h3{font-size:8.4pt;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:2.6mm 0 .9mm}
+  .sk h3:first-of-type{margin-top:0}
+  .sk h3 b{display:inline-block;margin-left:1.5mm;padding:.2mm 1.6mm;border-radius:999px;background:var(--blue);color:#fff;font-size:6.6pt;letter-spacing:.04em;vertical-align:1px}
+  .sk li{position:relative;padding-left:3.4mm;font-size:8.7pt;line-height:1.34}
+  .sk li::before{content:"";position:absolute;left:0;top:1.7mm;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--ink)}
+
+  .name{font-size:36pt;line-height:.95;letter-spacing:-.01em;font-weight:800}
+  .name span{display:block;font-weight:400}
+  .role{margin-top:3mm;font-size:11.5pt;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+  .profile{margin-top:5mm;font-size:9.6pt;color:#33354F;max-width:118mm}
+  .h{display:flex;align-items:center;gap:4mm;margin:7.5mm 0 3.6mm;font-size:11pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .h::after{content:"";flex:1;height:1.2px;background:var(--ink)}
+  .job{display:grid;grid-template-columns:1fr auto;column-gap:4mm;padding:2.3mm 0;border-bottom:1px solid var(--line)}
+  .job:last-child{border-bottom:0}
+  .job h3{font-size:10pt;font-weight:650}
+  .job p{font-weight:750;font-size:9.4pt;grid-column:1}
+  .job p span{font-weight:400;color:var(--muted)}
+  .job time{grid-row:1/3;grid-column:2;align-self:center;font-size:10pt;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .sites{columns:2;column-gap:6mm}
+  .sites li{position:relative;padding-left:3.4mm;margin-bottom:1.6mm;font-size:9pt;break-inside:avoid}
+  .sites li::before{content:"";position:absolute;left:0;top:1.9mm;width:1.4mm;height:1.4mm;border-radius:50%;background:var(--blue)}
+  .sites a{text-decoration:underline;text-decoration-color:rgba(36,48,232,.35);text-underline-offset:2px}
+  .sites .me a{font-weight:700;color:var(--blue)}
+
+  @media (max-width:820px){
+    .sheet{width:auto;min-height:0;margin:0;grid-template-columns:1fr;box-shadow:none}
+    .side{order:2;padding:28px 20px}
+    .main{padding:28px 20px}
+    .name{font-size:44px}
+    .sites{columns:1}
+  }
+  @page{size:A4;margin:0}
+  @media print{
+    html{background:#fff}
+    .bar{display:none}
+    .sheet{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:0;overflow:hidden;grid-template-columns:72mm 1fr}
+    .side{order:0;padding:12mm 8mm 10mm 9mm}
+    .main{padding:16mm 12mm 12mm 11mm}
+    .name{font-size:36pt}
+    .sites{columns:2}
+  }
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Resume">
+  <a class="back" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to portfolio</a>
+  <div class="acts">
+    <button type="button" onclick="window.print()">Print</button>
+    <a class="pdf" href="resume.pdf" download="Aram-Detablan-Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PDF</a>
+  </div>
+</nav>
+
+<main class="sheet">
+  <aside class="side">
+    <img class="photo" src="media/resume-photo.png" alt="Aram Detablan" width="360" height="344">
+
+    <section class="contact" aria-labelledby="c-h">
+      <h2 class="pill" id="c-h">Contact me</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+639464653415">0946 465 3415</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:aramdetablan4@gmail.com">aramdetablan4@gmail.com</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><a href="https://aram.is-a.dev/">aram.is-a.dev</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><a href="https://facebook.com/ruvsen">facebook.com/ruvsen</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Malagasang, Imus, Cavite</li>
+      </ul>
+    </section>
+
+    <section class="edu" aria-labelledby="e-h">
+      <h2 class="pill" id="e-h">Education</h2>
+      <div><h3>College</h3><p>Cavite State University, BSIT</p><span>2015 – 2019</span></div>
+      <div><h3>High school</h3><p>Fiat Lux Academe</p><span>2011 – 2015</span></div>
+    </section>
+
+    <section class="sk" aria-labelledby="s-h">
+      <h2 class="pill" id="s-h">Skills</h2>
+      <h3>Platforms</h3>
+      <ul><li>WordPress and WooCommerce</li><li>Shopify</li><li>Webflow</li><li>Squarespace</li><li>ClickFunnels</li></ul>
+      <h3>Development</h3>
+      <ul><li>Custom WordPress plugins</li><li>Custom Shopify widgets</li><li>Custom CMS systems</li><li>Front-end and back-end</li></ul>
+      <h3>Design and delivery</h3>
+      <ul><li>Website replication and redesign</li><li>Responsive web design</li><li>Web design and user experience</li><li>E-commerce and online stores</li></ul>
+      <h3>AI tools</h3>
+      <ul><li>Claude Code and ChatGPT</li><li>AI pair programming and code review</li><li>Prompt writing for code and content</li><li>AI chatbots for websites</li></ul>
+      <h3>Games and 3D</h3>
+      <ul><li>Unreal Engine</li><li>three.js (WebGL)</li></ul>
+    </section>
+  </aside>
+
+  <div class="main">
+    <h1 class="name">Aram <span>Detablan</span></h1>
+    <p class="role">Web Developer &amp; Software Engineer</p>
+    <p class="profile">Web developer and software engineer with six years of client work in agency teams in Cavite, Makati and Singapore. I build fast, responsive WordPress, Shopify and custom websites that clients can run themselves, and I use AI tools like Claude Code to build, review and ship faster.</p>
+
+    <h2 class="h">Work experience</h2>
+    <div class="job"><h3>Software Engineer</h3><p>Codesignery <span>· Singapore</span></p><time>2025 – 2026</time></div>
+    <div class="job"><h3>Software Engineer</h3><p>DevWerkz <span>· Makati</span></p><time>2023 – 2025</time></div>
+    <div class="job"><h3>Software Engineer</h3><p>IncogDev Web Design and Development <span>· Imus, Cavite</span></p><time>2021 – 2023</time></div>
+    <div class="job"><h3>WordPress Developer</h3><p>Archicoders <span>· Imus, Cavite</span></p><time>2020 – 2021</time></div>
+
+    <h2 class="h">Portfolio websites</h2>
+    <ul class="sites">
+      <li class="me"><a href="https://aram.is-a.dev/">aram.is-a.dev</a></li>
+      <li><a href="https://www.atlantishotel.com/">atlantishotel.com</a></li>
+      <li><a href="https://starlightfoods.com.ph/homepage/">starlightfoods.com.ph</a></li>
+      <li><a href="https://torresfarm.com.ph/">torresfarm.com.ph</a></li>
+      <li><a href="https://ghvimmigration.com/">ghvimmigration.com</a></li>
+      <li><a href="http://alaskananayclub.com/">alaskananayclub.com</a></li>
+      <li><a href="https://cartpanda.com/">cartpanda.com</a></li>
+      <li><a href="https://www.nationalhair.com/">nationalhair.com</a></li>
+      <li><a href="https://www.dragonsprojectworldwide.com/">dragonsprojectworldwide.com</a></li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

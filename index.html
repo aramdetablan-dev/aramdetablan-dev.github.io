@@ -202,6 +202,8 @@
   .facts div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
   .facts dt{color:var(--muted);font-size:15px}
   .facts dd{font-weight:600}
+  .cv-link{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .cv-link:hover{text-decoration-thickness:2px}
 
   /* services: explorer */
   #services{background:var(--ink);color:#fff}
@@ -372,6 +374,7 @@
   .gm-over-k{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--lilac)}
   .gm-over h3{margin-top:8px;font-variation-settings:var(--cond);font-weight:750;font-size:clamp(30px,3vw,44px);line-height:1}
   .gm-over p:not(.gm-over-k){margin:12px 0 20px;color:#D3D5F2;font-size:15.5px}
+  .gm-over .btn:disabled{opacity:.7;cursor:progress}
   .gm-caption{margin-top:14px;font-size:14px;color:var(--muted-dark)}
   @media (max-width:1000px){.gm{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:480px){.gm-facts{grid-template-columns:1fr 1fr}.gm-bar{flex-direction:column;align-items:flex-start;gap:2px}}
@@ -395,7 +398,7 @@
   .contact-lead{max-width:42ch;font-size:clamp(18px,1.5vw,21px);margin:28px 0 clamp(40px,6vw,72px)}
   .mail{display:inline-block;font-variation-settings:var(--cond);font-weight:750;font-size:clamp(28px,6.2vw,100px);line-height:1;letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid rgba(255,255,255,.4);padding-bottom:.08em;word-break:break-all;transition:border-color .25s}
   .mail:hover{border-color:#fff}
-  .contact-list{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(255,255,255,.3);padding-top:28px}
+  .contact-list{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(255,255,255,.3);padding-top:28px}
   .contact-list h4{font-size:14px;font-weight:500;color:var(--lilac);margin-bottom:6px}
   .contact-list a,.contact-list p{font-size:19px;font-weight:600;text-decoration:none}
   .contact-list a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -496,6 +499,7 @@
   .pg-tab[aria-selected="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
   .pg-tab[aria-selected="true"] b{background:#fff}
   .pg-stage{position:relative;background:#fff;border-radius:28px;box-shadow:0 30px 80px rgba(21,22,47,.12);padding:clamp(18px,2.6vw,36px);min-height:640px}
+  .pg-stage { margin-top: 20px; }
   .pg-panel{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:start}
   .pg-panel[hidden]{display:none}
   .pg-panel:focus-visible{outline-offset:8px}
@@ -933,7 +937,7 @@
     .job{grid-template-columns:1fr 1.6fr}
     .job .where{grid-column:2;text-align:left;margin-top:-14px}
     .steps{grid-template-columns:1fr 1fr;row-gap:48px}
-    .skill-cols,.ai-grid{grid-template-columns:1fr 1fr}
+    .skill-cols,.ai-grid,.contact-list{grid-template-columns:1fr 1fr}
     .planner{grid-template-columns:1fr}
     .pl-out{position:relative;top:0}
     .badge{display:none}
@@ -996,6 +1000,7 @@
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#planner">Plan a project</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="resume.html">Resume</a></li>
     </ul>
     <p>aramdetablan4@gmail.com</p>
   </div>
@@ -1062,6 +1067,7 @@
           <div><dt>Most recently</dt><dd>Software Engineer, Codesignery</dd></div>
           <div><dt>Main platforms</dt><dd>WordPress, Shopify, Webflow</dd></div>
           <div><dt>Degree</dt><dd>BS Information Technology, Cavite State University</dd></div>
+          <div><dt>Resume</dt><dd><a class="cv-link" href="resume.html">View resume</a> · <a class="cv-link" href="resume.pdf" download="Aram-Detablan-Resume.pdf">Download PDF</a></dd></div>
         </dl>
         <div class="stats" id="stats">
           <div class="stat"><b data-to="6">6</b><span>years building client websites</span></div>
@@ -1554,20 +1560,20 @@
 
       <div class="gm-play">
         <div class="gm-card">
-          <div class="gm-bar"><span>Mini version · play it here</span><span class="gm-score">Time <b id="tgTime">0.0</b>s · Best <b id="tgBest">0.0</b>s</span></div>
+          <div class="gm-bar"><span>Mini 3D version · play it here</span><span class="gm-score">Time <b id="tgTime">0.0</b>s · Best <b id="tgBest">0.0</b>s</span></div>
           <div class="gm-stage">
             <canvas id="tgCanvas" tabindex="0" aria-label="Taya-tayaan mini game. Use the arrow keys, WASD, or move your mouse or finger to run from the taya." data-lenis-prevent></canvas>
             <div class="gm-over" id="tgOver">
               <div>
                 <p class="gm-over-k" id="tgKicker">Don't get tagged</p>
                 <h3 id="tgTitle">Run from the taya</h3>
-                <p id="tgMsg">Move with your mouse, finger, arrow keys or WASD. A second taya joins at 10 seconds.</p>
+                <p id="tgMsg">Point where to run with your mouse or finger, or use the arrow keys or WASD. A second taya joins at 10 seconds.</p>
                 <button class="btn btn-light" type="button" id="tgStart">Start game</button>
               </div>
             </div>
           </div>
         </div>
-        <p class="gm-caption">A quick 2D version made for this page. The real game is 3D and built in Unreal Engine.</p>
+        <p class="gm-caption">A quick 3D version made for this page with three.js. The full game is built in Unreal Engine.</p>
       </div>
     </div>
   </section>
@@ -1663,6 +1669,7 @@
     <div class="contact-list">
       <div><h4>Phone</h4><a href="tel:+639464653415">0946 465 3415</a></div>
       <div><h4>Facebook</h4><a href="https://facebook.com/ruvsen" target="_blank" rel="noopener">facebook.com/ruvsen</a></div>
+      <div><h4>Resume</h4><a href="resume.pdf" download="Aram-Detablan-Resume.pdf">Download PDF</a></div>
       <div><h4>Location</h4><p>Malagasang, Imus, Cavite</p><span class="local-t">It's <b data-clock>--:--</b> here<span data-tzdiff></span></span></div>
     </div>
   </section>
@@ -1670,7 +1677,7 @@
 
 <footer>
   <span>© 2026 Aram Detablan, web developer in Cavite, Philippines</span>
-  <nav aria-label="Footer"><a href="#services">Services</a><a href="#planner">Plan a project</a><a href="#work">Work</a><a href="#playground">Playground</a><a href="#ai">How I use AI</a><a href="#taya">Game</a><a href="#top">Back to top</a></nav>
+  <nav aria-label="Footer"><a href="#services">Services</a><a href="#planner">Plan a project</a><a href="#work">Work</a><a href="#playground">Playground</a><a href="#ai">How I use AI</a><a href="#taya">Game</a><a href="resume.html">Resume</a><a href="#top">Back to top</a></nav>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
   <svg class="ring-s" viewBox="0 0 54 54" aria-hidden="true"><circle class="track-c" cx="27" cy="27" r="24"/><circle class="prog-c" id="toTopRing" cx="27" cy="27" r="24" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
@@ -2586,106 +2593,215 @@
     s.addEventListener('pointerenter', at); s.addEventListener('pointerleave', at);
   });
 
-  /* ---------- game: a small 2D taya-tayaan (run from the taya) ---------- */
+  /* ---------- game: a small 3D taya-tayaan in three.js (run from the taya) ---------- */
   (function(){
-    var cv = $('#tgCanvas'); if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), over = $('#tgOver'), startBtn = $('#tgStart');
+    var cv = $('#tgCanvas'), stage = $('.gm-stage'); if (!cv || !stage) return;
+    var over = $('#tgOver'), startBtn = $('#tgStart');
     var tEl = $('#tgTime'), bEl = $('#tgBest'), kick = $('#tgKicker'), title = $('#tgTitle'), msg = $('#tgMsg');
-    var W = 0, H = 0, R = 14, best = 0, running = false, raf = 0, t0 = 0, last = 0, elapsed = 0;
-    var you, tayas, posts, keys = {}, aim = null;
-    try { best = +localStorage.getItem('tg-best') || 0; } catch(e) {}
+    var best = 0; try { best = +localStorage.getItem('tg-best') || 0; } catch(e) {}
     bEl.textContent = best.toFixed(1);
+    startBtn.disabled = true; startBtn.textContent = 'Loading 3D…';
 
-    function size(){
-      var r = cv.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height; cv.width = Math.round(W * d); cv.height = Math.round(H * d);
-      ctx.setTransform(d, 0, 0, d, 0, 0); R = Math.max(11, Math.min(16, W / 40));
-      if (!running) draw();
+    /* three.js is only fetched when the section gets close to the screen */
+    var asked = false;
+    function load(){
+      if (asked) return; asked = true;
+      if (window.THREE) return init();
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      s.onload = init;
+      s.onerror = function(){ fail('The 3D game could not load. Check your connection and refresh.'); };
+      document.head.appendChild(s);
     }
-    function layout(){
-      posts = [[.28,.32],[.72,.3],[.5,.62],[.2,.74],[.8,.72]].map(function(p){ return {x:p[0] * W, y:p[1] * H, r:R * 1.5}; });
-      you = {x:W * .5, y:H * .2};
-      tayas = [{x:W * .12, y:H * .9}];
-    }
-    function push(o){
-      posts.forEach(function(p){
-        var dx = o.x - p.x, dy = o.y - p.y, d = Math.hypot(dx, dy) || 1, min = p.r + R;
-        if (d < min) { o.x = p.x + dx / d * min; o.y = p.y + dy / d * min; }
+    function fail(text){ kick.textContent = 'Sorry'; title.textContent = '3D not available'; msg.textContent = text; startBtn.hidden = true; }
+    if ('IntersectionObserver' in window) {
+      var lio = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { lio.disconnect(); load(); } }, {rootMargin:'600px 0px'});
+      lio.observe(stage);
+    } else load();
+
+    function init(){
+      var T = window.THREE, renderer;
+      try { renderer = new T.WebGLRenderer({canvas:cv, antialias:true, powerPreference:'high-performance'}); }
+      catch(e) { return fail('Your browser or device doesn\u2019t support WebGL, which the 3D game needs.'); }
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputEncoding = T.sRGBEncoding;
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+
+      var FW = 20, FD = 14, R = .5, HW = FW / 2 - R - .3, HD = FD / 2 - R - .3;
+      var scene = new T.Scene();
+      scene.background = new T.Color(0x1E2050).convertSRGBToLinear();
+      scene.fog = new T.Fog(new T.Color(0x1E2050).convertSRGBToLinear(), 30, 52);
+      var camera = new T.PerspectiveCamera(42, 4 / 3, .1, 100);
+      var camBase = new T.Vector3(0, 18, 16);
+      camera.position.copy(camBase); camera.lookAt(0, 0, .8);
+
+      scene.add(new T.HemisphereLight(0xC9CBFF, 0x15162F, .75));
+      var sun = new T.DirectionalLight(0xFFE3C2, 1.05);
+      sun.position.set(-8, 16, 8); sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      var sc = sun.shadow.camera; sc.left = -13; sc.right = 13; sc.top = 11; sc.bottom = -11; sc.near = 1; sc.far = 40;
+      sun.shadow.bias = -.0008;
+      scene.add(sun);
+
+      function mat(c, o){ var m = new T.MeshStandardMaterial({color:c, roughness:.85, metalness:0, flatShading:true}); m.color.convertSRGBToLinear(); if (o) for (var k in o) m[k] = o[k]; return m; }
+      /* ground, court lines and a low wall around the yard */
+      var ground = new T.Mesh(new T.PlaneGeometry(60, 50), mat(0x2B2F8F));
+      ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+      var court = new T.Mesh(new T.PlaneGeometry(FW, FD), mat(0x3540B8));
+      court.rotation.x = -Math.PI / 2; court.position.y = .01; court.receiveShadow = true; scene.add(court);
+      var lineM = new T.MeshBasicMaterial({color:0xC9CBFF, transparent:true, opacity:.35}); lineM.color.convertSRGBToLinear();
+      function line(w, d, x, z){ var l = new T.Mesh(new T.PlaneGeometry(w, d), lineM); l.rotation.x = -Math.PI / 2; l.position.set(x, .02, z); scene.add(l); }
+      line(FW, .08, 0, -FD / 2); line(FW, .08, 0, FD / 2); line(.08, FD, -FW / 2, 0); line(.08, FD, FW / 2, 0); line(.08, FD, 0, 0);
+      var ring = new T.Mesh(new T.RingGeometry(2, 2.08, 48), lineM); ring.rotation.x = -Math.PI / 2; ring.position.y = .02; scene.add(ring);
+      var wallM = mat(0x23266B);
+      [[FW + 1.2, .6, .6, 0, -FD / 2 - .6], [FW + 1.2, .6, .6, 0, FD / 2 + .6], [.6, .6, FD + 1.2, -FW / 2 - .6, 0], [.6, .6, FD + 1.2, FW / 2 + .6, 0]].forEach(function(b){
+        var w = new T.Mesh(new T.BoxGeometry(b[0], b[1], b[2]), wallM); w.position.set(b[3], b[1] / 2, b[4]); w.castShadow = w.receiveShadow = true; scene.add(w);
       });
-      o.x = Math.max(R, Math.min(W - R, o.x)); o.y = Math.max(R, Math.min(H - R, o.y));
-    }
-    function dot(o, fill, ring, label){
-      ctx.beginPath(); ctx.arc(o.x, o.y, R, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = ring; ctx.stroke();
-      ctx.fillStyle = '#fff'; ctx.font = '700 11px Archivo, system-ui, sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(label, o.x, o.y - R - 8);
-    }
-    function draw(){
-      if (!W) return;
-      if (!posts) layout();
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = '#1E2050'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(201,203,255,.12)'; ctx.lineWidth = 2;
-      ctx.strokeRect(10, 10, W - 20, H - 20);
-      ctx.beginPath(); ctx.moveTo(W / 2, 10); ctx.lineTo(W / 2, H - 10); ctx.stroke();
-      ctx.beginPath(); ctx.arc(W / 2, H / 2, Math.min(W, H) * .14, 0, Math.PI * 2); ctx.stroke();
-      posts.forEach(function(p){
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = '#2A2D6B'; ctx.fill();
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .55, 0, Math.PI * 2); ctx.fillStyle = '#3A3F95'; ctx.fill();
+
+      /* trees are the obstacles */
+      var posts = [[.28,.3],[.72,.28],[.5,.6],[.2,.74],[.8,.72]].map(function(p){ return {x:(p[0] - .5) * FW, z:(p[1] - .5) * FD, r:.85}; });
+      var trunkM = mat(0x7A5A4A), leafM = [mat(0x3FBF7F), mat(0x2FA36B), mat(0x56D08F)];
+      posts.forEach(function(p, i){
+        var g = new T.Group();
+        var trunk = new T.Mesh(new T.CylinderGeometry(.22, .3, 1.4, 7), trunkM); trunk.position.y = .7;
+        var c1 = new T.Mesh(new T.IcosahedronGeometry(1.05, 0), leafM[i % 3]); c1.position.y = 2;
+        var c2 = new T.Mesh(new T.IcosahedronGeometry(.75, 0), leafM[(i + 1) % 3]); c2.position.set(.35, 2.75, .1);
+        [trunk, c1, c2].forEach(function(m){ m.castShadow = true; m.receiveShadow = true; g.add(m); });
+        g.position.set(p.x, 0, p.z); g.rotation.y = i * 1.3; scene.add(g);
       });
-      tayas.forEach(function(t){ dot(t, '#FF5C7A', '#FFC2CE', 'TAYA'); });
-      dot(you, '#2430E8', '#FFFFFF', 'YOU');
-    }
-    function step(now){
-      if (!running) return;
-      var dt = Math.min(32, now - last) / 16.67; last = now;
-      elapsed = (now - t0) / 1000; tEl.textContent = elapsed.toFixed(1);
-      var sp = 3.1 * dt * (W / 520), mx = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), my = (keys.d ? 1 : 0) - (keys.u ? 1 : 0);
-      if (mx || my) { var m = Math.hypot(mx, my); you.x += mx / m * sp; you.y += my / m * sp; }
-      else if (aim) { var ax = aim.x - you.x, ay = aim.y - you.y, ad = Math.hypot(ax, ay); if (ad > 2) { var s = Math.min(sp, ad); you.x += ax / ad * s; you.y += ay / ad * s; } }
-      push(you);
-      if (elapsed > 10 && tayas.length < 2) tayas.push({x:you.x < W / 2 ? W - R : R, y:H / 2});
-      var tsp = (1.55 + Math.min(1.35, elapsed * .055)) * dt * (W / 520);
-      for (var i = 0; i < tayas.length; i++) {
-        var t = tayas[i], gx = you.x - t.x, gy = you.y - t.y, gd = Math.hypot(gx, gy) || 1;
-        var dx = gx / gd, dy = gy / gd;
-        posts.forEach(function(p){
-          var px = p.x - t.x, py = p.y - t.y, pd = Math.hypot(px, py) || 1, near = pd - p.r - R;
-          if (near < R * 2.5 && px * dx + py * dy > 0) {
-            var nx = -py / pd, ny = px / pd; if (nx * gx + ny * gy < 0) { nx = -nx; ny = -ny; }
-            var w = 1.6 * Math.max(0, Math.min(1, 1 - near / (R * 2.5))); dx += nx * w; dy += ny * w;
-          }
-        });
-        var dl = Math.hypot(dx, dy) || 1; t.x += dx / dl * tsp; t.y += dy / dl * tsp; push(t);
-        if (gd < R * 1.9) return end();
+
+      /* name tags that always face the camera */
+      function tag(text, bg){
+        var c = document.createElement('canvas'); c.width = 256; c.height = 96;
+        var x = c.getContext('2d'); x.fillStyle = bg;
+        x.beginPath(); if (x.roundRect) x.roundRect(28, 18, 200, 60, 30); else x.rect(28, 18, 200, 60); x.fill();
+        x.fillStyle = '#fff'; x.font = '800 40px Archivo, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 50);
+        var tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+        var s = new T.Sprite(new T.SpriteMaterial({map:tex, depthTest:false, transparent:true}));
+        s.scale.set(1.5, .56, 1); s.position.y = 2.25; s.renderOrder = 10; return s;
       }
-      draw(); raf = requestAnimationFrame(step);
+      /* a low-poly kid: body, head, legs and arms that swing while running */
+      function kid(color, label, tagBg){
+        var g = new T.Group(), body = mat(color), skin = mat(0xE8B48A), dark = mat(0x15162F);
+        var torso = new T.Mesh(new T.CylinderGeometry(.32, .4, .8, 8), body); torso.position.y = 1.05;
+        var head = new T.Mesh(new T.SphereGeometry(.3, 12, 10), skin); head.position.y = 1.72;
+        var hair = new T.Mesh(new T.SphereGeometry(.31, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), dark); hair.position.y = 1.75;
+        var legs = [-.14, .14].map(function(x){ var l = new T.Mesh(new T.BoxGeometry(.18, .65, .2), dark); l.geometry.translate(0, -.32, 0); l.position.set(x, .66, 0); return l; });
+        var arms = [-.45, .45].map(function(x){ var a = new T.Mesh(new T.BoxGeometry(.14, .55, .16), body); a.geometry.translate(0, -.26, 0); a.position.set(x, 1.38, 0); return a; });
+        [torso, head, hair].concat(legs, arms).forEach(function(m){ m.castShadow = true; g.add(m); });
+        g.add(tag(label, tagBg));
+        g.userData = {legs:legs, arms:arms, phase:Math.random() * 6, s:1.25}; g.scale.setScalar(1.25);
+        scene.add(g); return g;
+      }
+      function animate(o, moving, dt){
+        var u = o.mesh.userData;
+        u.phase += dt * (moving ? 14 : 3);
+        var sw = moving && !reduce ? Math.sin(u.phase) * .8 : 0;
+        u.legs[0].rotation.x = sw; u.legs[1].rotation.x = -sw; u.arms[0].rotation.x = -sw; u.arms[1].rotation.x = sw;
+        o.mesh.position.set(o.x, moving && !reduce ? Math.abs(Math.sin(u.phase)) * .08 : 0, o.z);
+        if (moving) { var want = Math.atan2(o.vx, o.vz), cur = o.mesh.rotation.y, d = Math.atan2(Math.sin(want - cur), Math.cos(want - cur)); o.mesh.rotation.y = cur + d * Math.min(1, dt * 12); }
+      }
+
+      var you = {mesh:kid(0x2430E8, 'YOU', '#2430E8')}, tayas = [], extra = null;
+      function newTaya(x, z){ var t = {mesh:kid(0xFF5C7A, 'TAYA', '#E0335A'), x:x, z:z, vx:0, vz:0}; tayas.push(t); return t; }
+      function reset(){
+        tayas.forEach(function(t){ scene.remove(t.mesh); }); tayas = [];
+        you.x = 0; you.z = -HD + 1; you.vx = 0; you.vz = 1;
+        newTaya(-HW + 1, HD - 1);
+        you.mesh.rotation.y = 0; tayas[0].mesh.rotation.y = Math.PI;
+        animate(you, false, 0); animate(tayas[0], false, 0);
+      }
+      function push(o){
+        posts.forEach(function(p){
+          var dx = o.x - p.x, dz = o.z - p.z, d = Math.hypot(dx, dz) || 1, min = p.r + R;
+          if (d < min) { o.x = p.x + dx / d * min; o.z = p.z + dz / d * min; }
+        });
+        o.x = Math.max(-HW, Math.min(HW, o.x)); o.z = Math.max(-HD, Math.min(HD, o.z));
+      }
+
+      /* input: keys, or point at the ground with a mouse or finger */
+      var keys = {}, aim = null, ray = new T.Raycaster(), floor = new T.Plane(new T.Vector3(0, 1, 0), 0), hit = new T.Vector3(), ndc = new T.Vector2();
+      function pt(e){
+        var r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(floor, hit)) aim = {x:hit.x, z:hit.z};
+      }
+      cv.addEventListener('pointermove', pt);
+      cv.addEventListener('pointerdown', function(e){ pt(e); try { cv.setPointerCapture(e.pointerId); } catch(x) {} });
+      cv.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') aim = null; });
+      var map = {ArrowUp:'u', KeyW:'u', ArrowDown:'d', KeyS:'d', ArrowLeft:'l', KeyA:'l', ArrowRight:'r', KeyD:'r'};
+      cv.addEventListener('keydown', function(e){ var k = map[e.code] || map[e.key]; if (k && running) { keys[k] = true; aim = null; e.preventDefault(); } });
+      cv.addEventListener('keyup', function(e){ var k = map[e.code] || map[e.key]; if (k) keys[k] = false; });
+      cv.addEventListener('blur', function(){ keys = {}; });
+
+      function size(){
+        var r = stage.getBoundingClientRect(); if (!r.width) return;
+        renderer.setSize(r.width, r.height, false);
+        camera.aspect = r.width / r.height;
+        camera.fov = Math.max(36, 2 * Math.atan(.5 / camera.aspect) * 180 / Math.PI);
+        camera.updateProjectionMatrix(); render();
+      }
+      function render(){ renderer.render(scene, camera); }
+
+      var running = false, raf = 0, t0 = 0, last = 0, elapsed = 0, shake = 0;
+      function frame(now){
+        if (!running) return;
+        var dt = Math.min(.05, (now - last) / 1000); last = now;
+        elapsed = (now - t0) / 1000; tEl.textContent = elapsed.toFixed(1);
+        /* you */
+        var sp = 6 * dt, mx = (keys.r ? 1 : 0) - (keys.l ? 1 : 0), mz = (keys.d ? 1 : 0) - (keys.u ? 1 : 0), moving = false, ox = you.x, oz = you.z;
+        if (mx || mz) { var m = Math.hypot(mx, mz); you.x += mx / m * sp; you.z += mz / m * sp; }
+        else if (aim) { var ax = aim.x - you.x, az = aim.z - you.z, ad = Math.hypot(ax, az); if (ad > .15) { var st = Math.min(sp, ad); you.x += ax / ad * st; you.z += az / ad * st; } }
+        push(you); you.vx = you.x - ox; you.vz = you.z - oz; moving = Math.hypot(you.vx, you.vz) > .001;
+        animate(you, moving, dt);
+        /* a second taya joins at 10 seconds */
+        if (elapsed > 10 && tayas.length < 2) { var nt = newTaya(you.x < 0 ? HW : -HW, 0); nt.mesh.scale.setScalar(.01); }
+        var tsp = (3 + Math.min(2.6, elapsed * .11)) * dt;
+        for (var i = 0; i < tayas.length; i++) {
+          var t = tayas[i], gx = you.x - t.x, gz = you.z - t.z, gd = Math.hypot(gx, gz) || 1, dx = gx / gd, dz = gz / gd, tx = t.x, tz = t.z;
+          posts.forEach(function(p){
+            var px = p.x - t.x, pz = p.z - t.z, pd = Math.hypot(px, pz) || 1, near = pd - p.r - R;
+            if (near < 1.6 && px * dx + pz * dz > 0) {
+              var nx = -pz / pd, nz = px / pd; if (nx * gx + nz * gz < 0) { nx = -nx; nz = -nz; }
+              var w = 1.6 * Math.max(0, Math.min(1, 1 - near / 1.6)); dx += nx * w; dz += nz * w;
+            }
+          });
+          var dl = Math.hypot(dx, dz) || 1; t.x += dx / dl * tsp; t.z += dz / dl * tsp; push(t);
+          t.vx = t.x - tx; t.vz = t.z - tz;
+          if (t.mesh.scale.x < 1.25) t.mesh.scale.setScalar(Math.min(1.25, t.mesh.scale.x + dt * 3.5));
+          animate(t, true, dt);
+          if (gd < R * 1.9) { shake = .35; return end(); }
+        }
+        /* the camera drifts a little toward you */
+        camera.position.x += ((camBase.x + you.x * .25) - camera.position.x) * Math.min(1, dt * 3);
+        camera.position.z += ((camBase.z + you.z * .15) - camera.position.z) * Math.min(1, dt * 3);
+        camera.lookAt(camera.position.x * .9, 0, .8 + you.z * .12);
+        render(); raf = requestAnimationFrame(frame);
+      }
+      function start(){
+        reset(); keys = {}; aim = null; elapsed = 0; running = true; over.hidden = true;
+        t0 = last = performance.now(); cv.focus({preventScroll:true}); raf = requestAnimationFrame(frame);
+      }
+      function end(){
+        running = false; cancelAnimationFrame(raf);
+        if (shake && !reduce) {
+          var s0 = performance.now(), base = camera.position.clone();
+          (function sh(n){ var k = 1 - (n - s0) / 350; camera.position.copy(base); if (k > 0) { camera.position.x += (Math.random() - .5) * .35 * k; camera.position.y += (Math.random() - .5) * .35 * k; } render(); if (k > 0) requestAnimationFrame(sh); })(s0);
+          shake = 0;
+        } else render();
+        var nb = elapsed > best;
+        if (nb) { best = elapsed; bEl.textContent = best.toFixed(1); try { localStorage.setItem('tg-best', best.toFixed(1)); } catch(e) {} }
+        kick.textContent = 'Taya ka!';
+        title.textContent = 'You lasted ' + elapsed.toFixed(1) + 's';
+        msg.textContent = nb ? 'New best. Can you beat it?' : 'Your best is ' + best.toFixed(1) + 's. Try again?';
+        startBtn.textContent = 'Play again'; over.hidden = false; startBtn.focus({preventScroll:true});
+      }
+      startBtn.addEventListener('click', start);
+      new IntersectionObserver(function(es){ if (!es[0].isIntersecting && running) end(); }).observe(stage);
+      if (window.ResizeObserver) new ResizeObserver(size).observe(stage); else window.addEventListener('resize', size);
+
+      reset(); size();
+      startBtn.disabled = false; startBtn.textContent = 'Start game';
     }
-    function start(){
-      layout(); size(); running = true; over.hidden = true; elapsed = 0; keys = {}; aim = null;
-      t0 = last = performance.now(); cv.focus({preventScroll:true}); raf = requestAnimationFrame(step);
-    }
-    function end(){
-      running = false; cancelAnimationFrame(raf); draw();
-      var nb = elapsed > best;
-      if (nb) { best = elapsed; bEl.textContent = best.toFixed(1); try { localStorage.setItem('tg-best', best.toFixed(1)); } catch(e) {} }
-      kick.textContent = 'Taya ka!';
-      title.textContent = 'You lasted ' + elapsed.toFixed(1) + 's';
-      msg.textContent = nb ? 'New best. Can you beat it?' : 'Your best is ' + best.toFixed(1) + 's. Try again?';
-      startBtn.textContent = 'Play again'; over.hidden = false; startBtn.focus({preventScroll:true});
-    }
-    startBtn.addEventListener('click', start);
-    function pt(e){ var r = cv.getBoundingClientRect(); aim = {x:e.clientX - r.left, y:e.clientY - r.top}; }
-    cv.addEventListener('pointermove', pt);
-    cv.addEventListener('pointerdown', function(e){ pt(e); try { cv.setPointerCapture(e.pointerId); } catch(x) {} });
-    cv.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') aim = null; });
-    var map = {ArrowUp:'u', KeyW:'u', ArrowDown:'d', KeyS:'d', ArrowLeft:'l', KeyA:'l', ArrowRight:'r', KeyD:'r'};
-    cv.addEventListener('keydown', function(e){ var k = map[e.code] || map[e.key]; if (k && running) { keys[k] = true; aim = null; e.preventDefault(); } });
-    cv.addEventListener('keyup', function(e){ var k = map[e.code] || map[e.key]; if (k) keys[k] = false; });
-    cv.addEventListener('blur', function(){ keys = {}; });
-    new IntersectionObserver(function(es){ if (!es[0].isIntersecting && running) end(); }).observe(cv);
-    window.addEventListener('resize', function(){ if (running) end(); posts = null; size(); });
-    size();
   })();
 
   /* ---------- services: tabs, the "which one?" finder, and planner hand-off ---------- */
@@ -2805,7 +2921,8 @@
       {g:'Actions', t:'Plan your project', d:'Build a brief in 4 taps', i:'brief', k:'start hire quote', run:function(){ goTo($('#planner')); }},
       {g:'Actions', t:'Copy my email', d:'aramdetablan4@gmail.com', i:'copy', k:'contact', run:function(){ var b = $('.copy-mail'); if (b) b.click(); }},
       {g:'Actions', t:'Send me an email', d:'Opens your mail app', i:'mail', k:'contact hire', run:function(){ location.href = 'mailto:aramdetablan4@gmail.com?subject=New%20website%20project'; }},
-      {g:'Actions', t:'Call me', d:'0946 465 3415', i:'phone', k:'phone contact', run:function(){ location.href = 'tel:+639464653415'; }}
+      {g:'Actions', t:'Call me', d:'0946 465 3415', i:'phone', k:'phone contact', run:function(){ location.href = 'tel:+639464653415'; }},
+      {g:'Actions', t:'View my resume', d:'One page, with a PDF download', i:'brief', k:'cv resume pdf download', run:function(){ location.href = 'resume.html'; }}
     );
     var kw = {builder:'brand colour design css', resize:'mobile responsive tablet', shop:'shopify woocommerce cart ecommerce', term:'command line cli', bugs:'game play fun', speed:'performance lighthouse fast vitals'};
     $$('.pg-tab').forEach(function(t){
