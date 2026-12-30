@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haplos Ginhawa | Hilot in Imus, Cavite</title>
+<link rel="canonical" href="https://aram.is-a.dev/haplosginhawa/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aram.is-a.dev/haplosginhawa/">
+<meta property="og:title" content="Haplos Ginhawa | Hilot in Imus, Cavite">
+<meta property="og:description" content="See how to book your two-hour hilot session and who can be accepted.">
+<meta name="theme-color" content="#08351b">
+<meta name="description" content="Hilot in Malagasang 1-G, Imus, Cavite. See how to book your two-hour session and who can be accepted.">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Oleo+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Colours come from the Haplos Ginhawa logo; the leaf veins stand for "ugat sa ugat" */
+:root{--deep:#08351b;--leaf:#1c7a35;--yellow:#ffd426;--red:#b5121b;--ink:#10240f;--pale:#e9f5df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.brand,.num{font-family:"Oleo Script",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h3{margin:0;font-size:21px;line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;border-radius:4px}
+.btn:hover{background:#ffe266}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#notice{background:var(--yellow);font-weight:600;padding-block:10px;text-align:center}
+#notice p{margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .in{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{font-size:27px;text-decoration:none;margin-right:auto;color:var(--yellow)}
+nav{display:flex;gap:26px}
+nav a{text-decoration:none;padding-block:10px;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header .btn{min-height:44px;padding:8px 18px;font-size:16px}
+header .brand,header .btn{white-space:nowrap}
+@media(max-width:700px){nav{display:none}header .in{gap:14px}}
+@media(max-width:360px){header .brand{font-size:23px}header .btn{padding-inline:14px}}
+</style>
+<div id="notice"><p class="in">Closed December 31 to January 3. Sessions resume January 4, 2027.</p></div>
+<header><div class="in">
+  <a class="brand" href="#top">Haplos Ginhawa</a>
+  <nav aria-label="Main"><a href="#videos">Videos</a><a href="#book">How to book</a><a href="#rules">Rules</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">Book now</a>
+</div></header>
+
+<main id="top">
+<style>
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero .in{position:relative;min-height:min(660px,calc(100svh - 68px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding-block:56px;pointer-events:none}
+.hero .in>*{max-width:min(520px,44%)}
+.hero a{pointer-events:auto}
+.hero h1{font-size:clamp(42px,5.6vw,72px);text-wrap:balance}
+.hero p{font-size:19px}
+.hero .who{font-size:16px;color:#d5ebc9}
+#leaf{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+@media(max-width:700px){
+ .hero .in{min-height:0;padding-block:20px 44px;gap:20px}
+ .hero .in>*{max-width:100%}
+ #leaf{position:static;display:block;height:230px}
+}
+</style>
+<section class="hero">
+  <canvas id="leaf" role="img" aria-label="A banana leaf with drops of oil on it"></canvas>
+  <div class="in">
+    <h1 lang="fil">Sa bawat haplos ko, ramdam mo ang ginhawa</h1>
+    <p>Hilot in Imus, Cavite. <span lang="fil">Litid sa litid, ugat sa ugat.</span></p>
+    <a class="btn" href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">Book your appointment</a>
+    <p class="who">Not for clients with high blood pressure or a heart condition, or those above 70. <a href="#rules">Read all the rules</a> before you book.</p>
+  </div>
+</section>
+
+<style>
+/* Reels and photos stay on Facebook: each tile is Facebook's own embed iframe */
+.media{padding-block:clamp(56px,7vw,92px)}
+.videos{background:var(--pale)}
+.media .head{display:flex;justify-content:space-between;align-items:end;gap:24px}
+.media p{margin-top:14px;font-size:19px}
+.move{display:none;gap:10px;flex:none}
+.move button{width:48px;height:48px;border:0;border-radius:4px;background:var(--deep);color:#fff;font:700 28px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
+.row{display:flex;gap:24px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.tile{position:relative;flex:0 0 268px;height:476px;scroll-snap-align:start;background:var(--deep);color:#fff;border-radius:4px;overflow:hidden;display:grid;place-items:center}
+.photos .tile{height:497px}
+.tile a{padding:24px;text-align:center;font-weight:600;text-underline-offset:4px}
+.tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:1239px){
+ .move{display:flex}
+ .row{--g:clamp(18px,4vw,48px);margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
+}
+@media(max-width:600px){
+ .media .in{display:grid;grid-template-columns:minmax(0,1fr)}
+ .media .head{display:contents}
+ .move{order:3;justify-self:center;margin-top:18px}
+ .row{gap:14px;margin-top:26px}
+}
+/* where a preview blocks outside iframes, show compact links instead */
+.noembed .tile iframe{display:none}
+.noembed .media .tile{height:150px}
+</style>
+<script>document.addEventListener('securitypolicyviolation',e=>{if(/frame-src|child-src/.test(e.effectiveDirective))document.documentElement.classList.add('noembed')})</script>
+<section class="media videos" id="videos"><div class="in">
+  <div class="head"><div><h2>Watch Haplos Ginhawa at work</h2><p>Reels from the Haplos Ginhawa Facebook page.</p></div>
+  <div class="move"><button type="button" data-d="-1" aria-label="Previous">&#8249;</button><button type="button" data-d="1" aria-label="Next">&#8250;</button></div></div>
+  <div class="row" tabindex="0" role="group" aria-label="Watch Haplos Ginhawa at work">
+    <div class="tile"><a href="https://www.facebook.com/reel/1555210723105337/" target="_blank" rel="noopener">Watch reel 1 on Facebook</a>
+      <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1555210723105337%2F&amp;show_text=false&amp;width=268" title="Reel 1 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+    <div class="tile"><a href="https://www.facebook.com/reel/2054234361922227/" target="_blank" rel="noopener">Watch reel 2 on Facebook</a>
+      <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2054234361922227%2F&amp;show_text=false&amp;width=268" title="Reel 2 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+    <div class="tile"><a href="https://www.facebook.com/reel/1906967567322548/" target="_blank" rel="noopener">Watch reel 3 on Facebook</a>
+      <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1906967567322548%2F&amp;show_text=false&amp;width=268" title="Reel 3 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+    <div class="tile"><a href="https://www.facebook.com/reel/1756954715997262/" target="_blank" rel="noopener">Watch reel 4 on Facebook</a>
+      <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1756954715997262%2F&amp;show_text=false&amp;width=268" title="Reel 4 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+  </div>
+</div></section>
+
+<style>
+.steps{padding-block:clamp(60px,8vw,104px)}
+.steps .in>p{margin-top:16px;font-size:19px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:48px}
+.cols h3{padding-bottom:14px;border-bottom:3px solid var(--leaf);color:#14602a}
+.cols ol{list-style:none;margin:0;padding:0}
+.cols li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding-top:24px}
+.num{font-size:42px;color:var(--leaf);line-height:.85}
+.cols li a{overflow-wrap:anywhere;font-weight:600;color:#14602a}
+.cols .btn{margin-top:32px;width:100%;background:var(--leaf);color:#fff}
+.cols .btn:hover{background:#14602a}
+.tip{margin-top:44px!important;font-size:17px!important}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:44px}}
+</style>
+<section class="steps" id="book"><div class="in">
+  <h2>How to book your appointment</h2>
+  <p>Booking is done online through Calendly. Each session is set for two hours.</p>
+  <div class="cols">
+    <div><h3>Pick your schedule</h3><ol>
+      <li><span class="num">1</span><span>Click our booking link: <a href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">calendly.com/haplosginhawa/<wbr>haplos-ginhawa-schedule</a></span></li>
+      <li><span class="num">2</span><span>Choose an available date on the calendar.</span></li>
+      <li><span class="num">3</span><span>Pick your preferred time slot.</span></li></ol></div>
+    <div><h3>Fill in your details</h3><ol start="4">
+      <li><span class="num">4</span><span>Enter your full name and email address.</span></li>
+      <li><span class="num">5</span><span>Fill in your complete address and contact number in the form or notes.</span></li>
+      <li><span class="num">6</span><span>Answer the health questions honestly. We cannot accept clients with high blood pressure or a heart condition, or those above 70 years old.</span></li></ol></div>
+    <div><h3>Confirm</h3><ol start="7">
+      <li><span class="num">7</span><span>Click <strong>Schedule Event</strong> to confirm.</span></li>
+      <li><span class="num">8</span><span>Check your email for your confirmation and reminder.</span></li></ol>
+      <a class="btn" href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">Open the calendar</a></div>
+  </div>
+  <p class="tip">No times showing? That month may already be full. Tap the arrow on the calendar to see the next one.</p>
+</div></section>
+
+<style>
+.rules{background:var(--red);color:#fff;padding-block:clamp(60px,8vw,104px)}
+.rules .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+.rules .in>div p{margin-top:18px;font-size:19px}
+.rules ol{list-style:none;margin:0;padding:0}
+.rules li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:baseline;padding-block:20px;border-top:1px solid #ffffff59;font-size:clamp(19px,2vw,23px);line-height:1.35;font-weight:600}
+.rules li:last-child{border-bottom:1px solid #ffffff59}
+.rules .num{color:var(--yellow);font-size:36px}
+@media(max-width:860px){.rules .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="rules" id="rules"><div class="in">
+  <div><h2>Reminders and rules</h2><p>Please read these before you take a slot. They are here to keep you safe.</p></div>
+  <ol>
+    <li><span class="num">1</span><span>Clients with high blood pressure are not accepted.</span></li>
+    <li><span class="num">2</span><span>Clients with a heart condition are not accepted.</span></li>
+    <li><span class="num">3</span><span>Clients must be 70 years old or below.</span></li>
+    <li><span class="num">4</span><span>Clients with fever, contagious illness, open wounds, or recent surgery cannot be served.</span></li>
+    <li><span class="num">5</span><span>Rates are agreed upon before the service. Payment is made after the session.</span></li>
+  </ol>
+</div></section>
+
+<section class="media photos" id="photos"><div class="in">
+  <div class="head"><div><h2>With our clients</h2><p>Photos shared on the Haplos Ginhawa Facebook page.</p></div>
+  <div class="move"><button type="button" data-d="-1" aria-label="Previous">&#8249;</button><button type="button" data-d="1" aria-label="Next">&#8250;</button></div></div>
+  <div class="row" tabindex="0" role="group" aria-label="With our clients">
+    <div class="tile"><a href="https://www.facebook.com/photo.php?fbid=122137344747371063" target="_blank" rel="noopener">See photo 1 on Facebook</a>
+      <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D122137344747371063&amp;show_text=false&amp;width=268" title="Client photo 1 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+    <div class="tile"><a href="https://www.facebook.com/photo.php?fbid=122137312191371063" target="_blank" rel="noopener">See photo 2 on Facebook</a>
+      <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D122137312191371063&amp;show_text=false&amp;width=268" title="Client photo 2 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+    <div class="tile"><a href="https://www.facebook.com/photo.php?fbid=122137202745371063" target="_blank" rel="noopener">See photo 3 on Facebook</a>
+      <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D122137202745371063&amp;show_text=false&amp;width=268" title="Client photo 3 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+    <div class="tile"><a href="https://www.facebook.com/photo.php?fbid=122136772125371063" target="_blank" rel="noopener">See photo 4 on Facebook</a>
+      <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D122136772125371063&amp;show_text=false&amp;width=268" title="Client photo 4 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>
+  </div>
+</div></section>
+
+<style>
+.visit{background:var(--yellow);padding-block:clamp(60px,8vw,96px)}
+.visit .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px clamp(32px,6vw,90px);align-items:end}
+.visit p{margin-top:18px;font-size:19px}
+.visit .act{display:grid;gap:14px}
+.visit .btn{background:var(--deep);color:#fff}
+.visit .btn:hover{background:#0f5229}
+.visit .alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.visit .alt:hover{background:#ffe680}
+footer{background:var(--deep);color:#d5ebc9;padding-block:28px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
+@media(max-width:860px){.visit .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="visit" id="visit"><div class="in">
+  <div><h2>Malagasang&nbsp;1&#8209;G, Imus, Cavite</h2>
+  <p>The full address is on the booking page. For announcements and schedule changes, follow Haplos Ginhawa on Facebook.</p></div>
+  <div class="act">
+    <a class="btn" href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">Book your appointment</a>
+    <a class="btn alt" href="https://www.facebook.com/profile.php?id=61591131912377" target="_blank" rel="noopener">Follow on Facebook</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><span class="brand">Haplos Ginhawa</span><span>Hilot in Imus, Cavite</span></div></footer>
+
+<script>
+{
+// Holiday notice removes itself once sessions resume (Manila time)
+if (Date.now() >= Date.parse('2027-01-04T00:00:00+08:00')) document.getElementById('notice').remove();
+
+for (const m of document.querySelectorAll('.media')) {
+  const row = m.querySelector('.row'), go = d => row.scrollBy({ left: d * 292, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  for (const b of m.querySelectorAll('.move button')) b.addEventListener('click', () => go(+b.dataset.d));
+  row.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(d); } });
+}
+
+const cv = document.getElementById('leaf'), g = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const N = 46;                                   // vein strips on each side
+const rnd = i => { const x = Math.sin(i * 127.1) * 43758.5; return x - Math.floor(x); };
+const group = i => Math.floor(i / 5 + rnd(Math.floor(i / 5)) * .5);  // strips between two tears
+let W = 0, H = 0, touch = { x: -999, y: -999, f: 0 }, raf = 0, sweep = 0;
+
+function spine(t) {
+  const m = W <= 700;
+  const [a, b, c] = m ? [[-.06*W,.9*H],[.45*W,.72*H],[1*W,.12*H]] : [[.56*W,1.12*H],[.72*W,.62*H],[.95*W,-.02*H]];
+  const u = 1 - t, q = k => u*u*a[k] + 2*u*t*b[k] + t*t*c[k], d = k => 2*u*(b[k]-a[k]) + 2*t*(c[k]-b[k]);
+  const l = Math.hypot(d(0), d(1));
+  return { x: q(0), y: q(1), tx: d(0)/l, ty: d(1)/l };
+}
+function vein(t, side, gr) {
+  const p = spine(t), max = W <= 700 ? H * .42 : Math.min(W * .24, H * .5);
+  const w = max * Math.pow(Math.sin(Math.PI * Math.min(1, .1 + t * .9)), .6);
+  const lean = .38 + (rnd(gr * 7 + side * 3 + 11) - .5) * .2;
+  const nx = -p.ty * side, ny = p.tx * side;
+  const e = { x: p.x + nx*w + p.tx*w*lean, y: p.y + ny*w + p.ty*w*lean };
+  const c = { x: p.x + nx*w*.55 + p.tx*w*.06, y: p.y + ny*w*.55 + p.ty*w*.06 };
+  for (const q of [e, c]) {                     // the leaf gives way under a stroke
+    const dx = q.x - touch.x, dy = q.y - touch.y, k = Math.exp(-(dx*dx + dy*dy) / 9000) * touch.f * 16;
+    q.x += p.tx * k; q.y += p.ty * k;
+  }
+  return { p, c, e };
+}
+function draw() {
+  g.clearRect(0, 0, W, H);
+  for (const side of [-1, 1]) for (let i = 0; i < N; i++) {
+    const gr = group(i), a = vein(i / N, side, gr), b = vein((i + 1) / N, side, gr);
+    const mx = (a.c.x + b.e.x) / 2, my = (a.c.y + b.e.y) / 2;
+    const glow = Math.exp(-((mx-touch.x)**2 + (my-touch.y)**2) / 14000) * touch.f;
+    const l = (side < 0 ? 31 : 25) + (i % 2) * 3 + rnd(i + side * 50) * 3 + glow * 14;
+    const f = g.createLinearGradient(a.p.x, a.p.y, a.e.x, a.e.y);
+    f.addColorStop(0, `hsl(112 58% ${l + 9}%)`); f.addColorStop(.5, `hsl(132 60% ${l}%)`); f.addColorStop(1, `hsl(138 62% ${l - 5}%)`);
+    g.fillStyle = f; g.beginPath(); g.moveTo(a.p.x, a.p.y);
+    g.quadraticCurveTo(a.c.x, a.c.y, a.e.x, a.e.y); g.lineTo(b.e.x, b.e.y);
+    g.quadraticCurveTo(b.c.x, b.c.y, b.p.x, b.p.y); g.fill();
+    g.strokeStyle = `hsla(88 65% 72% / ${.28 + glow * .6})`; g.lineWidth = 1 + glow;
+    g.beginPath(); g.moveTo(a.p.x, a.p.y); g.quadraticCurveTo(a.c.x, a.c.y, a.e.x, a.e.y); g.stroke();
+  }
+  // midrib tapers toward the tip
+  g.fillStyle = '#cfe58a'; g.beginPath();
+  const edge = (t, s) => { const p = spine(t), w = 9 * (1 - t) + 1; g.lineTo(p.x - p.ty*w*s, p.y + p.tx*w*s); };
+  for (let t = 0; t <= 1; t += .04) edge(t, 1);
+  for (let t = 1; t >= 0; t -= .04) edge(t, -1);
+  g.fill();
+  // oil drops
+  for (const [t, s, k, r] of [[.3,-1,.42,17],[.36,-1,.62,8],[.52,1,.4,13],[.6,-1,.36,22],[.68,-1,.6,9],[.76,1,.42,8]]) {
+    const v = vein(t, s, group(Math.floor(t * N))), u = 1 - k, R = r * (W <= 700 ? .7 : 1);
+    const x = u*u*v.p.x + 2*u*k*v.c.x + k*k*v.e.x, y = u*u*v.p.y + 2*u*k*v.c.y + k*k*v.e.y;
+    g.fillStyle = '#052a1488'; g.beginPath(); g.ellipse(x + R*.18, y + R*.28, R*1.04, R*.94, 0, 0, 7); g.fill();
+    const o = g.createRadialGradient(x + R*.3, y + R*.4, R*.1, x, y, R);
+    o.addColorStop(0, '#fff0a0'); o.addColorStop(.6, '#f7c21c'); o.addColorStop(1, '#c98a08');
+    g.fillStyle = o; g.beginPath(); g.ellipse(x, y, R, R*.92, 0, 0, 7); g.fill();
+    g.fillStyle = '#ffffffe6'; g.beginPath(); g.ellipse(x - R*.36, y - R*.38, R*.24, R*.14, -.7, 0, 7); g.fill();
+  }
+}
+function tick() {
+  raf = 0;
+  if (sweep > 0 && sweep < 1) {                 // one stroke along the leaf on load
+    sweep += .011; const p = spine(1 - Math.min(1, sweep));
+    touch = { x: p.x, y: p.y, f: Math.sin(Math.PI * Math.min(1, sweep)) };
+  } else touch.f *= .95;
+  if (touch.f < .01) touch.f = 0;
+  draw();
+  if (touch.f || (sweep > 0 && sweep < 1)) wake();
+}
+function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+function size() {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw();
+}
+const ro = new ResizeObserver(size); ro.observe(cv);
+size();
+if (!still) {
+  cv.parentElement.addEventListener('pointermove', e => {
+    const r = cv.getBoundingClientRect(); sweep = 1;
+    touch = { x: e.clientX - r.left, y: e.clientY - r.top, f: 1 }; wake();
+  });
+  sweep = .001; wake();
+}
+}
+</script>
+</body>
+</html>
