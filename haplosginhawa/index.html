@@ -14,17 +14,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Oleo+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Colours come from the Haplos Ginhawa logo; the leaf veins stand for "ugat sa ugat" */
-:root{--deep:#08351b;--leaf:#1c7a35;--yellow:#ffd426;--red:#b5121b;--ink:#10240f;--pale:#e9f5df}
+:root{--deep:#08351b;--leaf:#1c7a35;--yellow:#ffd426;--red:#7c0f16;--ink:#10240f;--pale:#e9f5df}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.brand,.num{font-family:"Oleo Script",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
-h2{font-size:clamp(34px,5vw,52px);text-wrap:balance}
+h2{font:700 clamp(32px,4.4vw,50px)/1.08 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.025em;text-wrap:balance}
 h3{margin:0;font-size:21px;line-height:1.25}
 p{margin:0;max-width:62ch}
 a{color:inherit}
 .in{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 28px;background:var(--yellow);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;border-radius:12px;transition:background .2s,transform .2s}
+.btn:active{transform:scale(.98)}
 .btn:hover{background:#ffe266}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -33,9 +34,9 @@ a{color:inherit}
 <body>
 
 <style>
-#notice{background:var(--yellow);font-weight:600;padding-block:10px;text-align:center}
+#notice{background:#05250f;color:var(--yellow);font-weight:600;font-size:15px;padding-block:9px;text-align:center}
 #notice p{margin:auto}
-header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:1px solid #ffffff1f}
 header .in{display:flex;align-items:center;gap:28px;min-height:68px}
 .brand{font-size:27px;text-decoration:none;margin-right:auto;color:var(--yellow)}
 nav{display:flex;gap:26px}
@@ -55,22 +56,26 @@ header .brand,header .btn{white-space:nowrap}
 
 <main id="top">
 <style>
-.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
-.hero .in{position:relative;min-height:min(660px,calc(100svh - 68px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding-block:56px;pointer-events:none}
+.hero{position:relative;background:radial-gradient(90% 90% at 74% 45%,#14592c,var(--deep) 70%);color:#fff;overflow:hidden}
+.me{position:absolute;bottom:0;right:max(4%,calc(50% - 540px));height:93%;width:auto;pointer-events:none;filter:drop-shadow(0 18px 34px #03180bb3)}
+.hero .in{position:relative;min-height:clamp(560px,calc(100svh - 190px),740px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding-block:56px;pointer-events:none}
 .hero .in>*{max-width:min(520px,44%)}
 .hero a{pointer-events:auto}
-.hero h1{font-size:clamp(42px,5.6vw,72px);text-wrap:balance}
+.hero h1{font-size:clamp(42px,5.1vw,70px);text-wrap:balance}
 .hero p{font-size:19px}
 .hero .who{font-size:16px;color:#d5ebc9}
 #leaf{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 @media(max-width:700px){
- .hero .in{min-height:0;padding-block:20px 44px;gap:20px}
+ .hero{padding-bottom:430px}
+ .hero .in{min-height:0;padding-block:40px 24px;gap:20px}
  .hero .in>*{max-width:100%}
- #leaf{position:static;display:block;height:230px}
+ #leaf{inset:auto 0 0;height:430px}
+ .me{height:420px;right:50%;transform:translateX(50%)}
 }
 </style>
 <section class="hero">
   <canvas id="leaf" role="img" aria-label="A banana leaf with drops of oil on it"></canvas>
+  <img class="me" src="hero.webp" width="360" height="712" alt="Smiling man in glasses and a navy and white pullover, hands in his pockets" fetchpriority="high">
   <div class="in">
     <h1 lang="fil">Sa bawat haplos ko, ramdam mo ang ginhawa</h1>
     <p>Hilot in Imus, Cavite. <span lang="fil">Litid sa litid, ugat sa ugat.</span></p>
@@ -80,15 +85,31 @@ header .brand,header .btn{white-space:nowrap}
 </section>
 
 <style>
+.facts{background:#05250f;color:#fff}
+.facts dl{margin-block:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts dl>div{padding:26px 0;padding-inline-start:clamp(18px,3vw,36px);border-inline-start:1px solid #ffffff2b}
+.facts dl>div:first-child{padding-inline-start:0;border:0}
+.facts dt{color:#bcd9ae;font-size:15px}
+.facts dd{margin:2px 0 0;font-weight:700;font-size:clamp(18px,2vw,22px);line-height:1.25}
+@media(max-width:700px){.facts dl{grid-template-columns:minmax(0,1fr);padding-block:8px}.facts dl>div,.facts dl>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border:0;border-top:1px solid #ffffff2b}.facts dl>div:first-child{border:0}.facts dd{text-align:right;font-size:17px}}
+</style>
+<section class="facts" aria-label="Session details"><dl class="in">
+  <div><dt>Session</dt><dd>Two hours</dd></div>
+  <div><dt>Location</dt><dd>Malagasang&nbsp;1&#8209;G, Imus</dd></div>
+  <div><dt>Payment</dt><dd>After your session</dd></div>
+</dl></section>
+
+<style>
 /* Reels and photos stay on Facebook: each tile is Facebook's own embed iframe */
 .media{padding-block:clamp(56px,7vw,92px)}
-.videos{background:var(--pale)}
+.videos{background:linear-gradient(#eef7e6,#fff)}
+.photos{background:var(--pale)}
 .media .head{display:flex;justify-content:space-between;align-items:end;gap:24px}
 .media p{margin-top:14px;font-size:19px}
 .move{display:none;gap:10px;flex:none}
-.move button{width:48px;height:48px;border:0;border-radius:4px;background:var(--deep);color:#fff;font:700 28px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
+.move button{width:48px;height:48px;border:0;border-radius:50%;background:var(--deep);color:#fff;font:700 28px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
 .row{display:flex;gap:24px;margin-top:36px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.tile{position:relative;flex:0 0 268px;height:476px;scroll-snap-align:start;background:var(--deep);color:#fff;border-radius:4px;overflow:hidden;display:grid;place-items:center}
+.tile{position:relative;flex:0 0 268px;height:476px;scroll-snap-align:start;background:var(--deep);color:#fff;border-radius:18px;overflow:hidden;display:grid;place-items:center}
 .photos .tile{height:497px}
 .tile a{padding:24px;text-align:center;font-weight:600;text-underline-offset:4px}
 .tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -125,8 +146,9 @@ header .brand,header .btn{white-space:nowrap}
 <style>
 .steps{padding-block:clamp(60px,8vw,104px)}
 .steps .in>p{margin-top:16px;font-size:19px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px);margin-top:48px}
-.cols h3{padding-bottom:14px;border-bottom:3px solid var(--leaf);color:#14602a}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);margin-top:44px}
+.cols>div{background:#f5faf1;border-radius:20px;padding:clamp(24px,2.6vw,34px)}
+.cols h3{color:#14602a}
 .cols ol{list-style:none;margin:0;padding:0}
 .cols li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding-top:24px}
 .num{font-size:42px;color:var(--leaf);line-height:.85}
@@ -134,11 +156,11 @@ header .brand,header .btn{white-space:nowrap}
 .cols .btn{margin-top:32px;width:100%;background:var(--leaf);color:#fff}
 .cols .btn:hover{background:#14602a}
 .tip{margin-top:44px!important;font-size:17px!important}
-@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="steps" id="book"><div class="in">
   <h2>How to book your appointment</h2>
-  <p>Booking is done online through Calendly. Each session is set for two hours.</p>
+  <p>Booking is done online through Calendly. Follow these eight steps.</p>
   <div class="cols">
     <div><h3>Pick your schedule</h3><ol>
       <li><span class="num">1</span><span>Click our booking link: <a href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">calendly.com/haplosginhawa/<wbr>haplos-ginhawa-schedule</a></span></li>
@@ -193,15 +215,13 @@ header .brand,header .btn{white-space:nowrap}
 </div></section>
 
 <style>
-.visit{background:var(--yellow);padding-block:clamp(60px,8vw,96px)}
+.visit{background:linear-gradient(120deg,#1a6b31,#0b4220);color:#fff;padding-block:clamp(60px,8vw,96px)}
 .visit .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px clamp(32px,6vw,90px);align-items:end}
 .visit p{margin-top:18px;font-size:19px}
 .visit .act{display:grid;gap:14px}
-.visit .btn{background:var(--deep);color:#fff}
-.visit .btn:hover{background:#0f5229}
-.visit .alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.visit .alt:hover{background:#ffe680}
-footer{background:var(--deep);color:#d5ebc9;padding-block:28px}
+.visit .alt{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff8c}
+.visit .alt:hover{background:#ffffff1f}
+footer{background:#05250f;color:#d5ebc9;padding-block:28px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline}
 @media(max-width:860px){.visit .in{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -276,7 +296,8 @@ function draw() {
   for (let t = 1; t >= 0; t -= .04) edge(t, -1);
   g.fill();
   // oil drops
-  for (const [t, s, k, r] of [[.3,-1,.42,17],[.36,-1,.62,8],[.52,1,.4,13],[.6,-1,.36,22],[.68,-1,.6,9],[.76,1,.42,8]]) {
+  for (const [t, s, k, r] of [[.3,-1,.42,17],[.36,-1,.62,8],[.52,1,.4,13],[.56,-1,.78,20],[.66,-1,.86,9],[.76,1,.42,8]]) {
+    if (W <= 700 && t > .5 && s < 0) continue;  // keep drops clear of the portrait on phones
     const v = vein(t, s, group(Math.floor(t * N))), u = 1 - k, R = r * (W <= 700 ? .7 : 1);
     const x = u*u*v.p.x + 2*u*k*v.c.x + k*k*v.e.x, y = u*u*v.p.y + 2*u*k*v.c.y + k*k*v.e.y;
     g.fillStyle = '#052a1488'; g.beginPath(); g.ellipse(x + R*.18, y + R*.28, R*1.04, R*.94, 0, 0, 7); g.fill();
