@@ -211,6 +211,7 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 .tile a svg{width:84px;padding:12px;margin-bottom:10px;border-radius:50%;background:var(--gold);color:var(--ink)}
 .tile a b{font-size:22px;letter-spacing:-.02em}.tile a span{font-size:15px;color:#d5ebc9}
 .tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .4s}
+@media(max-width:860px){.photos .tile:not(.ok){height:360px}}
 .tile.ok iframe{opacity:1;pointer-events:auto}
 .tile.ok a{visibility:hidden}
 @media(max-width:1239px){
@@ -467,7 +468,9 @@ const embed = (tile, tries) => {
   f.src = src;
 };
 const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); embed(e.target, 0); } }), { rootMargin: '500px 200px' });
-document.querySelectorAll('.tile').forEach(t => near.observe(t));
+// On phones Facebook refuses to embed photo posts for anyone logged in (X-Frame-Options: DENY), so photos stay as cards there.
+const phone = navigator.userAgentData?.mobile || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+document.querySelectorAll(phone ? '.videos .tile' : '.tile').forEach(t => near.observe(t));
 
 // Step screens live in the phone on wide screens, and under each step on phones
 const lis = [...document.querySelectorAll('.steps li:not(.rail)')], scr = lis.map(l => l.querySelector('.scr')), glass = document.querySelector('.glass');
