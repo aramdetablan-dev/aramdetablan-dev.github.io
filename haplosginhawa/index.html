@@ -211,7 +211,6 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 .tile a svg{width:84px;padding:12px;margin-bottom:10px;border-radius:50%;background:var(--gold);color:var(--ink)}
 .tile a b{font-size:22px;letter-spacing:-.02em}.tile a span{font-size:15px;color:#d5ebc9}
 .tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;transition:opacity .4s}
-@media(max-width:860px){.photos .tile:not(.ok){height:360px}}
 .tile.ok iframe{opacity:1;pointer-events:auto}
 .tile.ok a{visibility:hidden}
 @media(max-width:1239px){
@@ -378,7 +377,7 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 </div></section>
 
 <section class="media photos" id="photos"><div class="in">
-  <div class="head"><div><h2>With our clients</h2><p class="lead">Photos shared on the Haplos Ginhawa Facebook page.</p></div><div class="move"><button type="button" data-d="-1" aria-label="Previous">&#8249;</button><button type="button" data-d="1" aria-label="Next">&#8250;</button></div></div>
+  <div class="head"><div><h2>With our clients</h2><p class="lead">From the Haplos Ginhawa Facebook page.</p></div><div class="move"><button type="button" data-d="-1" aria-label="Previous">&#8249;</button><button type="button" data-d="1" aria-label="Next">&#8250;</button></div></div>
   <div class="row" tabindex="0" role="group" aria-label="Client photos">
     <div class="tile"><a href="https://www.facebook.com/photo.php?fbid=122137344747371063" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22h8l4-6h12l4 6h8v26H14z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="34" r="8" fill="none" stroke="currentColor" stroke-width="4"/></svg><b>See photo 1</b><span>Opens on Facebook</span></a>
       <iframe data-src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D122137344747371063&amp;show_text=false&amp;width=268" title="Client photo 1 from Haplos Ginhawa on Facebook" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>
@@ -468,9 +467,23 @@ const embed = (tile, tries) => {
   f.src = src;
 };
 const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); embed(e.target, 0); } }), { rootMargin: '500px 200px' });
-// On phones Facebook refuses to embed photo posts for anyone logged in (X-Frame-Options: DENY), so photos stay as cards there.
+// On phones Facebook refuses to embed photo posts for anyone logged in (X-Frame-Options: DENY), but allows reels.
+// So there, client reels stand in for the photos; the photos stay one tap away behind "See all photos".
 const phone = navigator.userAgentData?.mobile || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-document.querySelectorAll(phone ? '.videos .tile' : '.tile').forEach(t => near.observe(t));
+if (phone) {
+  const reels = ['1650672650081858', '1180855071589008'];
+  document.querySelectorAll('.photos .tile').forEach((tile, i) => {
+    if (!reels[i]) return tile.remove();
+    tile.style.height = '494px';                // reels are 9:16, a little shorter than the photos
+    const url = 'https://www.facebook.com/reel/' + reels[i] + '/', f = tile.querySelector('iframe'), a = tile.querySelector('a');
+    a.href = url; a.querySelector('b').textContent = 'Watch client reel ' + (i + 1);
+    a.querySelector('svg').innerHTML = '<path d="M24 18l24 14-24 14z" fill="currentColor"/>';
+    f.title = 'Client reel ' + (i + 1) + ' from Haplos Ginhawa on Facebook';
+    f.dataset.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&width=268';
+  });
+  document.querySelector('.photos .row').setAttribute('aria-label', 'Client reels');
+}
+document.querySelectorAll('.tile').forEach(t => near.observe(t));
 
 // Step screens live in the phone on wide screens, and under each step on phones
 const lis = [...document.querySelectorAll('.steps li:not(.rail)')], scr = lis.map(l => l.querySelector('.scr')), glass = document.querySelector('.glass');
