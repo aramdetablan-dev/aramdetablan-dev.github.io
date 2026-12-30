@@ -32,6 +32,8 @@ a{color:inherit}
 .btn:active{transform:scale(.98)}
 .ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
 .ghost:hover{background:#ffffff1f}
+.stage::before,.videos::before,.rules::before,.visit::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.media,.rules>.in{position:relative}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -99,6 +101,20 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 <section class="hero">
   <canvas id="leaf" role="img" aria-label="A banana leaf with drops of oil on it"></canvas>
   <div class="me"><img src="hero.webp" width="360" height="712" alt="Smiling man in glasses and a navy and white pullover, hands in his pockets" fetchpriority="high"></div>
+<style>
+.float{position:absolute;z-index:2;pointer-events:none;border-radius:22px;padding:15px 20px;color:#fff;background:linear-gradient(140deg,#1d6e34e0,#08351be0);box-shadow:inset 0 0 0 1px #ffffff47,0 20px 40px -18px #03180b;font-size:15px;line-height:1.3}
+.float b{display:block;font-size:22px;letter-spacing:-.02em}
+.f1{right:calc(max(3%,50% - 610px) + 330px);bottom:19%}
+.f2{right:max(2%,calc(50% - 660px));bottom:36%}
+.seal{position:absolute;right:max(2.5%,calc(50% - 640px));top:7%;width:138px;pointer-events:none;animation:spin 26s linear infinite}
+.seal text{font:700 19.4px "Hanken Grotesk",sans-serif;fill:#fff}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(max-width:1099px){.seal{display:none}.f1{right:auto;left:52%;bottom:13%}.f2{right:3%;bottom:30%}}
+@media(max-width:700px){.float{padding:11px 14px;font-size:13px;border-radius:17px}.float b{font-size:17px}.f1{left:14px;bottom:96px}.f2{right:14px;bottom:190px}}
+</style>
+  <svg class="seal" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="ring" d="M80 80m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs><circle cx="80" cy="80" r="79" fill="#05250f"/><text textLength="384"><textPath href="#ring">Litid sa litid, ugat sa ugat, ang hilot ko.</textPath></text><path d="M52 104C48 70 74 50 110 52c0 36-22 58-58 52zM52 104l36-34" fill="#ffd426" stroke="#05250f" stroke-width="4" stroke-linecap="round"/></svg>
+  <div class="float f1"><b>Two hours</b>for every session</div>
+  <div class="float f2"><b>Pay after</b>your session</div>
   <div class="in">
     <h1 lang="fil"><span class="w"><span style="--i:0">Sa</span></span> <span class="w"><span style="--i:1">bawat</span></span> <span class="w"><span style="--i:2">haplos</span></span> <span class="w"><span style="--i:3">ko,</span></span> <span class="w"><span style="--i:4">ramdam</span></span> <span class="w"><span style="--i:5">mo</span></span> <span class="w"><span style="--i:6">ang</span></span> <span class="w"><span style="--i:7">ginhawa</span></span></h1>
     <p class="lead">Hilot in Malagasang 1&#8209;G, Imus, Cavite.</p>
@@ -116,30 +132,25 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 <div class="band" aria-hidden="true"><div lang="fil"><span>Haplos Ginhawa</span><span>Ramdam mo ang ginhawa</span><span>Litid sa litid</span><span>Ugat sa ugat</span><span>Haplos Ginhawa</span><span>Ramdam mo ang ginhawa</span><span>Litid sa litid</span><span>Ugat sa ugat</span><span>Haplos Ginhawa</span><span>Ramdam mo ang ginhawa</span><span>Litid sa litid</span><span>Ugat sa ugat</span><span>Haplos Ginhawa</span><span>Ramdam mo ang ginhawa</span><span>Litid sa litid</span><span>Ugat sa ugat</span></div></div>
 
 <style>
-.ugat{position:relative;background:var(--night);color:#fff;padding-block:clamp(100px,14vw,210px) clamp(130px,17vw,260px);overflow:hidden}
-.ugat svg{position:absolute;inset:0;width:100%;height:100%}
-.ugat path{fill:none;stroke:var(--gold);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.ugat .in{position:relative}
-.say{font-size:clamp(50px,11.4vw,176px);line-height:.98;text-wrap:balance}
-.say b{font-weight:inherit;display:inline-block}
+/* The back is drawn line by line on a canvas; scrolling moves the two thumbs down the spine */
+.ugat{position:relative;background:var(--night);color:#fff}
+.stage{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(60% 70% at 70% 48%,#0f4a22,#05250f 75%)}
+.live .ugat{height:290vh}
+.live .stage{position:sticky;top:0}
+#back{position:absolute;inset:0;width:100%;height:100%}
+.stage .in{position:relative;height:100%;display:flex;align-items:center;pointer-events:none}
+.say{font-size:clamp(50px,8.6vw,146px);line-height:1.02}
+.say b{display:block;font-weight:inherit}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(#05250f00,#05250f);pointer-events:none}
+@media(max-width:860px){.stage .in{align-items:flex-end;padding-bottom:15vh}.say{font-size:clamp(46px,14.4vw,92px);text-shadow:0 2px 26px #05250f,0 0 8px #05250f}}
 </style>
-<section class="ugat">
-  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path pathLength="1" stroke-width="5" d="M-20 90C220 40 300 250 520 300S860 250 1010 420s210 260 450 250"/>
-    <path pathLength="1" stroke-width="2.5" d="M300 190C420 120 520 110 640 20"/>
-    <path pathLength="1" stroke-width="2.5" d="M520 300C560 430 480 540 380 640"/>
-    <path pathLength="1" stroke-width="2" d="M455 520C520 600 610 640 640 760"/>
-    <path pathLength="1" stroke-width="2.5" d="M820 290C930 230 1080 240 1200 110"/>
-    <path pathLength="1" stroke-width="2.5" d="M1060 490C1010 610 1050 720 960 840"/>
-    <path pathLength="1" stroke-width="2" d="M1190 625C1260 560 1350 540 1460 440"/>
-  </svg>
-  <div class="in">
-    <p class="say" lang="fil"><b>Litid</b> <b>sa</b> <b>litid,</b> <b>ugat</b> <b>sa</b> <b>ugat,</b> <b>ang</b> <b>hilot</b> <b>ko.</b></p>
-  </div>
-</section>
+<section class="ugat"><div class="stage">
+  <canvas id="back" role="img" aria-label="A person's back drawn in gold lines, with two points of pressure moving down the spine"></canvas>
+  <div class="in"><p class="say" lang="fil"><b>Litid sa litid,</b><b>ugat sa ugat,</b><b>ang hilot ko.</b></p></div>
+</div></section>
 
 <style>
-.know{position:relative;background:#fff;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;margin-top:calc(clamp(28px,4vw,56px)*-1);padding-block:clamp(80px,10vw,150px)}
+.know{position:relative;background:radial-gradient(50% 40% at 100% 0,#e2f0d6,#fff0),#fff;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;margin-top:calc(clamp(28px,4vw,56px)*-1);padding-block:clamp(80px,10vw,150px)}
 .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:clamp(36px,5vw,72px)}
 .bento>div{position:relative;overflow:hidden;border-radius:30px;padding:clamp(24px,2.6vw,38px);display:flex;flex-direction:column;justify-content:flex-end;min-height:290px}
 .bento h3{font-size:clamp(25px,2.7vw,40px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
@@ -151,10 +162,11 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 .place::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--deep) 30%,#08351b00 85%)}
 .place>:not(canvas){position:relative;z-index:1}
 .place h3{max-width:11em}
-.rate{grid-column:span 4;background:var(--wine);color:#fff}
+.rate{grid-column:span 4;background:radial-gradient(90% 90% at 100% 0,#a3202b,var(--wine) 70%);color:#fff}
+.art{position:absolute;right:18px;top:18px;width:46%;max-width:170px}
 .pay{grid-column:span 3;background:#dcebd0}
 @media(max-width:900px){.time,.place{grid-column:1/-1}.rate,.pay{grid-column:span 6}.time svg{width:min(100%,320px);margin-bottom:24px}}
-@media(max-width:560px){.bento{gap:14px}.bento .rate,.bento .pay{grid-column:1/-1;min-height:170px}.bento>div{border-radius:24px}}
+@media(max-width:560px){.bento{gap:14px}.bento .art{width:104px;top:16px;right:14px}.bento .rate,.bento .pay{min-height:210px}.bento h3{max-width:9em}.bento .rate,.bento .pay{grid-column:1/-1}.bento>div{border-radius:24px}}
 </style>
 <section class="know" id="know"><div class="in">
   <h2>Good to know before you come</h2>
@@ -169,8 +181,8 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
       <h3>Two hours for your session</h3><p>Every slot on the calendar is set for two hours.</p>
     </div>
     <div class="place"><canvas id="leaf3" aria-hidden="true"></canvas><h3>Malagasang&nbsp;1&#8209;G, Imus, Cavite</h3><p>You will find the full address on the booking page.</p></div>
-    <div class="rate"><h3>Agree on the rate first</h3><p>Rates are agreed upon before the service starts.</p></div>
-    <div class="pay"><h3>Pay after</h3><p>Payment is made after the session.</p></div>
+    <div class="rate"><svg class="art" viewBox="0 0 170 130" aria-hidden="true"><path d="M10 8h88a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H44L22 90V70H10z" fill="#ffd426"/><path d="M28 32h64M28 48h40" stroke="#6d0c13" stroke-width="7" stroke-linecap="round"/><path d="M160 50h-34v14a22 22 0 0 1-22 22H82v18a12 12 0 0 0 12 12h40l20 14v-14h6a10 10 0 0 0 10-10V60a10 10 0 0 0-10-10z" fill="#fff"/><path d="M104 101l9 9 18-20" fill="none" stroke="#1c7a35" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(12 -10)"/></svg><h3>Agree on the rate first</h3><p>Rates are agreed upon before the service starts.</p></div>
+    <div class="pay"><svg class="art" viewBox="0 0 170 130" aria-hidden="true"><ellipse cx="96" cy="112" rx="56" ry="15" fill="#14602a"/><path d="M40 92v20a56 15 0 0 0 112 0V92z" fill="#14602a"/><ellipse cx="96" cy="92" rx="56" ry="15" fill="#2c9348"/><path d="M40 70v20a56 15 0 0 0 112 0V70z" fill="#c99a06"/><ellipse cx="96" cy="70" rx="56" ry="15" fill="#ffd426"/><circle cx="96" cy="34" r="31" fill="#ffd426" stroke="#c99a06" stroke-width="5"/><path d="M89 52V18h9a9 9 0 0 1 0 19h-9M82 24h28M82 31h28" fill="none" stroke="#08351b" stroke-width="4.5" stroke-linecap="round"/></svg><h3>Pay after</h3><p>Payment is made after the session.</p></div>
   </div>
 </div></section>
 
@@ -179,12 +191,22 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 .media{background:var(--pale);padding-block:clamp(80px,10vw,150px)}
 .media .head{display:flex;justify-content:space-between;align-items:end;gap:28px}
 .media .lead{margin-top:20px}
+.videos{background:radial-gradient(55% 60% at 78% 42%,#1a6b31,#1a6b3100),radial-gradient(40% 50% at 8% 90%,#6d5a0b88,#6d5a0b00),var(--night);color:#fff}
+.videos .tile{box-shadow:0 0 0 1px #ffffff2e,0 34px 70px -24px #000}
+.videos .move button{background:var(--gold);color:var(--ink)}
+.all{display:flex;justify-content:center;margin-top:clamp(44px,5vw,72px);position:relative;z-index:1}
+.photos .btn{background:var(--deep);color:#fff}.photos .btn:hover{background:var(--leaf)}
+.stat{display:flex;align-items:center;gap:16px;font-size:18px;line-height:1.25;max-width:430px;flex:none;width:min(100%,430px)}
+.stat b{flex:none;font:700 clamp(64px,8vw,120px)/.9 "Oleo Script",serif;color:var(--gold)}
+.photos{background:linear-gradient(#eef6e7,#fff)}
+.photos .tile{border:9px solid #fff;border-radius:16px;height:515px;flex-basis:286px}
+@media(max-width:1239px){.media .head{flex-wrap:wrap}.media .head>div:first-child{flex:1 1 60%}.stat{order:3;flex-basis:100%;max-width:none}}
+
 .move{display:none;gap:10px;flex:none}
 .move button{width:54px;height:54px;border:0;border-radius:50%;background:var(--deep);color:#fff;font:700 30px/1 "Hanken Grotesk",sans-serif;cursor:pointer}
 .move button:hover{background:var(--leaf)}
 .row{display:flex;justify-content:space-between;gap:20px;margin-top:clamp(36px,5vw,72px)}
 .tile{position:relative;flex:0 0 268px;height:476px;background:var(--deep);color:#fff;border-radius:22px;overflow:hidden;display:grid;place-items:center;box-shadow:0 24px 50px -22px #05250f80}
-.photos .tile{height:497px}
 .tile a{padding:24px;text-align:center;font-weight:600;text-underline-offset:4px}
 .tile iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:1239px){
@@ -195,6 +217,8 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 @media(max-width:600px){
  .media .in{display:grid;grid-template-columns:minmax(0,1fr)}
  .media .head{display:contents}
+ .media .stat{order:0;margin-top:24px}
+ .all{order:4;margin-top:22px}.all .btn{width:100%}
  .move{order:3;justify-self:center;margin-top:66px}
  .row{gap:14px}
 }
@@ -202,7 +226,7 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 .noembed .media .tile{height:220px}
 </style>
 <section class="media videos" id="videos"><div class="in">
-  <div class="head"><div><h2>Watch Haplos Ginhawa at work</h2><p class="lead">Reels from the Haplos Ginhawa Facebook page.</p></div><div class="move"><button type="button" data-d="-1" aria-label="Previous">&#8249;</button><button type="button" data-d="1" aria-label="Next">&#8250;</button></div></div>
+  <div class="head"><div><h2>Watch Haplos Ginhawa at work</h2><p class="lead">Reels from the Haplos Ginhawa Facebook page.</p></div><p class="stat"><b>46K</b>people follow Haplos Ginhawa on Facebook</p><div class="move"><button type="button" data-d="-1" aria-label="Previous">&#8249;</button><button type="button" data-d="1" aria-label="Next">&#8250;</button></div></div>
   <div class="row" tabindex="0" role="group" aria-label="Reels">
     <div class="tile"><a href="https://www.facebook.com/reel/1555210723105337/" target="_blank" rel="noopener">Watch reel 1 on Facebook</a>
       <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1555210723105337%2F&amp;show_text=false&amp;width=268" title="Reel 1 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>
@@ -213,51 +237,105 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
     <div class="tile"><a href="https://www.facebook.com/reel/1756954715997262/" target="_blank" rel="noopener">Watch reel 4 on Facebook</a>
       <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1756954715997262%2F&amp;show_text=false&amp;width=268" title="Reel 4 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>
   </div>
+  <div class="all"><a class="btn" href="https://www.facebook.com/profile.php?id=61591131912377&amp;sk=reels_tab" target="_blank" rel="noopener">See all videos</a></div>
 </div></section>
 
 <style>
-.steps{background:#fff;padding-block:clamp(80px,10vw,150px) clamp(110px,13vw,190px)}
-.steps .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,120px);align-items:start}
-.side{position:sticky;top:120px;display:grid;gap:24px;justify-items:start}
-.side .tip{font-size:16px;max-width:40ch;color:#3c5540}
+.steps{position:relative;background:linear-gradient(#fff,#f3f9ec);padding-block:clamp(80px,10vw,150px) clamp(90px,11vw,170px)}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px clamp(30px,6vw,90px);align-items:end;margin-bottom:clamp(44px,7vw,110px)}
+.intro .btn{margin-top:22px}
+.path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,7vw,120px)}
 .steps ol{position:relative;--n:76px}
-.rail{position:absolute;left:calc(var(--n)/2 - 2px);top:38px;bottom:70px;width:4px;border-radius:4px;background:#dcebd0;overflow:hidden}
+.steps .rail{position:absolute;display:block;padding:0;left:calc(var(--n)/2 - 2px);top:38px;bottom:70px;width:4px;border-radius:4px;background:#dcebd0;overflow:hidden}
 .rail i{display:block;height:100%;background:var(--leaf);transform-origin:top}
-.steps li{position:relative;display:grid;grid-template-columns:var(--n) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);padding-bottom:clamp(40px,4.6vw,64px)}
+.steps li{position:relative;display:grid;grid-template-columns:var(--n) minmax(0,1fr);gap:clamp(18px,2.4vw,34px);padding-bottom:clamp(44px,5vw,70px)}
 .steps li:last-child{padding-bottom:0}
 .steps .num{display:grid;place-items:center;width:var(--n);height:var(--n);border-radius:50%;font-size:38px;background:var(--leaf);color:#fff;transition:background .4s,color .4s,transform .4s}
 .live .steps li:not(.on) .num{background:#dcebd0;color:#14602a;transform:scale(.86)}
-.steps li>div{padding-top:20px;font-size:clamp(20px,1.9vw,25px);line-height:1.4}
+.steps .txt{padding-top:20px;font-size:clamp(20px,1.9vw,26px);line-height:1.4}
 .steps h3{font-size:17px;color:#14702f;margin-bottom:4px;line-height:1.3}
 .steps li a{font-weight:700;color:#14602a;overflow-wrap:anywhere;text-underline-offset:4px}
-@media(max-width:860px){.steps .in{grid-template-columns:minmax(0,1fr)}.side{position:static}.steps ol{--n:58px}.rail{top:29px;bottom:60px}.steps .num{font-size:30px}.steps li>div{padding-top:12px}}
+.hold{display:none}
+.scr{margin-top:18px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 18px 44px -20px #05250f70,0 0 0 1px #0d211014;font-size:15px;line-height:1.35;color:var(--ink);display:grid;gap:10px;align-content:start}
+.scr strong{font-size:19px;letter-spacing:-.02em}
+.url{background:#eef2ec;border-radius:99px;padding:9px 14px;font-size:14px;overflow-wrap:anywhere}
+.ev{display:grid;gap:3px;border-left:4px solid var(--leaf);padding:4px 0 4px 12px}.ev span{color:#4a5f4c}
+.cta{background:var(--leaf);color:#fff;border-radius:99px;padding:13px;text-align:center;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:14px}
+.cal i{font-style:normal;color:#5c6f5e;font-size:13px}.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;color:#6d7d6e}
+.cal .free{background:#e2f0d6;color:#14602a;font-weight:700}.cal .pick{background:var(--leaf);color:#fff;font-weight:700}
+.slot{border:2px solid #1c7a3566;border-radius:14px;padding:12px;text-align:center;font-weight:700;color:#14602a}.slot.pick{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.scr label{display:grid;gap:5px;font-weight:600}.scr u{text-decoration:none;font-weight:400;color:#4a5f4c;border:1.5px solid #0d211033;border-radius:12px;padding:11px 12px}
+.q{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f1f6ed;border-radius:14px;padding:12px 14px;font-weight:600}.q em{font-style:normal;background:var(--leaf);color:#fff;border-radius:99px;padding:3px 13px}
+.done{display:grid;justify-items:center;text-align:center;gap:8px;padding-block:12px}.done svg{width:78px}.done b{font-size:21px}.done span{color:#4a5f4c}
+.sample{font-size:15px;color:#4a5f4c;margin-top:16px;text-align:center}
+@media(min-width:861px){
+ .hold{display:block;position:relative}
+ .phone{position:sticky;top:110px;width:min(100%,330px);margin-inline:auto;perspective:1200px}
+ .body{position:relative;height:min(590px,calc(100svh - 190px));min-height:480px;border-radius:52px;background:#0d2110;padding:12px;box-shadow:0 50px 90px -30px #05250f99,inset 0 0 0 2px #ffffff30}
+ .body::before{content:"";position:absolute;z-index:3;top:24px;left:50%;width:92px;height:25px;margin-left:-46px;border-radius:99px;background:#0d2110}
+ .glass{position:relative;height:100%;border-radius:41px;overflow:hidden;background:linear-gradient(#e2f0d6,#f7fbf3 46%)}
+ .glass::before{content:"Haplos Ginhawa";position:absolute;top:66px;left:22px;font:700 25px/1 "Oleo Script",serif;color:#14602a}
+ .glass::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 40% at 90% 100%,#ffd42666,#ffd42600)}
+ .glass .scr{position:absolute;z-index:2;inset:110px 12px 12px;margin:0;border-radius:24px 24px 32px 32px;font-size:16.5px;gap:15px;padding:24px 20px;opacity:0;transform:translateY(34px) scale(.96);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+ .glass .scr strong{font-size:23px}.glass .cta,.glass .slot{padding-block:17px}.glass .cal{gap:7px 4px;font-size:15px}.glass .q{padding-block:17px}.glass .done{padding-top:36px}
+ .glass .scr.now{opacity:1;transform:none}
+ .live .steps li{padding-bottom:clamp(90px,11vw,150px)}
+ .live .steps li:last-child{padding-bottom:60px}
+ .live .steps .txt{opacity:.45;transition:opacity .4s}.live .steps li.cur .txt{opacity:1}
+}
+@media(max-width:860px){.intro,.path{grid-template-columns:minmax(0,1fr)}.steps ol{--n:56px}.steps .rail{top:28px;bottom:120px}.steps .num{font-size:29px}.steps .txt{padding-top:12px}}
 </style>
 <section class="steps" id="book"><div class="in">
-  <div class="side">
-    <h2>How to book your appointment</h2>
-    <p class="lead">Booking is done online through Calendly. Follow these eight steps.</p>
-    <a class="btn" href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">Open the calendar</a>
-    <p class="tip">No times showing? That month may already be full. Tap the arrow on the calendar to see the next one.</p>
-  </div>
-  <ol><div class="rail" aria-hidden="true"><i></i></div>
-    <li><span class="num">1</span><div><h3>Pick your schedule</h3>Click our booking link: <a href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">calendly.com/haplosginhawa/<wbr>haplos-ginhawa-schedule</a></div></li>
-    <li><span class="num">2</span><div>Choose an available date on the calendar.</div></li>
-    <li><span class="num">3</span><div>Pick your preferred time slot.</div></li>
-    <li><span class="num">4</span><div><h3>Fill in your details</h3>Enter your full name and email address.</div></li>
-    <li><span class="num">5</span><div>Fill in your complete address and contact number in the form or notes.</div></li>
-    <li><span class="num">6</span><div>Answer the health questions honestly. We cannot accept clients with high blood pressure or a heart condition, or those above 70 years old.</div></li>
-    <li><span class="num">7</span><div><h3>Confirm</h3>Click <strong>Schedule Event</strong> to confirm.</div></li>
-    <li><span class="num">8</span><div>Check your email for your confirmation and reminder.</div></li>
+  <div class="intro"><h2>How to book your appointment</h2>
+    <div><p class="lead">Booking is done online through Calendly. Follow these eight steps. If you see no times, that month may already be full, so tap the arrow to see the next one.</p><a class="btn" href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">Open the calendar</a></div></div>
+  <div class="path"><ol><li class="rail" aria-hidden="true"><i></i></li>
+    <li><span class="num">1</span><div class="txt"><h3>Pick your schedule</h3>Click our booking link: <a href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">calendly.com/haplosginhawa/<wbr>haplos-ginhawa-schedule</a><div class="scr" aria-hidden="true"><strong>Open the link</strong><div class="url">calendly.com/haplosginhawa</div><div class="ev"><b>Haplos Ginhawa Schedule</b><span>2 hr</span><span>Imus, Cavite</span></div><div class="cta tap">Open calendar</div></div></div></li>
+    <li><span class="num">2</span><div class="txt">Choose an available date on the calendar.<div class="scr" aria-hidden="true"><strong>Select a date</strong><div class="cal"><i>S</i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><span class="">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="free">6</span><span class="free">7</span><span class="">8</span><span class="">9</span><span class="">10</span><span class="">11</span><span class="">12</span><span class="free">13</span><span class="pick tap">14</span><span class="free">15</span><span class="">16</span><span class="">17</span><span class="">18</span><span class="">19</span><span class="free">20</span><span class="free">21</span><span class="free">22</span><span class="">23</span><span class="">24</span><span class="">25</span><span class="">26</span><span class="free">27</span><span class="">28</span></div></div></div></li>
+    <li><span class="num">3</span><div class="txt">Pick your preferred time slot.<div class="scr" aria-hidden="true"><strong>Select a time</strong><div class="slot">Morning</div><div class="slot pick tap">Midday</div><div class="slot">Afternoon</div></div></div></li>
+    <li><span class="num">4</span><div class="txt"><h3>Fill in your details</h3>Enter your full name and email address.<div class="scr" aria-hidden="true"><strong>Enter details</strong><label>Full name<u>Juan Dela Cruz</u></label><label>Email<u>juan@example.com</u></label></div></div></li>
+    <li><span class="num">5</span><div class="txt">Fill in your complete address and contact number in the form or notes.<div class="scr" aria-hidden="true"><strong>Enter details</strong><label>Complete address<u>House, street, barangay, city</u></label><label>Contact number<u>09XX XXX XXXX</u></label></div></div></li>
+    <li><span class="num">6</span><div class="txt">Answer the health questions honestly. We cannot accept clients with high blood pressure or a heart condition, or those above 70 years old.<div class="scr" aria-hidden="true"><strong>Health questions</strong><div class="q">High blood pressure?<em>No</em></div><div class="q">Heart condition?<em>No</em></div><div class="q">70 years old or below?<em>Yes</em></div></div></div></li>
+    <li><span class="num">7</span><div class="txt"><h3>Confirm</h3>Click <strong>Schedule Event</strong> to confirm.<div class="scr" aria-hidden="true"><strong>Almost done</strong><div class="ev"><b>Haplos Ginhawa Schedule</b><span>2 hr</span></div><div class="cta tap">Schedule Event</div></div></div></li>
+    <li><span class="num">8</span><div class="txt">Check your email for your confirmation and reminder.<div class="scr" aria-hidden="true"><strong>You are scheduled</strong><div class="done"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#1c7a35"/><path d="M23 41l12 12 23-25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Check your email</b><span>Your confirmation and reminder will be there.</span></div></div></div></li>
   </ol>
+  <div class="hold"><div class="phone"><div class="body"><div class="glass"></div></div><p class="sample">Sample screens. Your real dates and times are on Calendly.</p></div></div></div>
+</div></section>
+
+<style>
+.sched{position:relative;background:radial-gradient(70% 130% at 88% 0,#ffe57a,var(--gold) 60%);padding-block:clamp(64px,8vw,120px) clamp(100px,12vw,180px)}
+.sched .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px clamp(30px,6vw,90px);align-items:center}
+.sched .lead{margin-top:18px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.days div{border-radius:24px;padding:18px 10px 20px;text-align:center;background:#ffffff73;display:grid;gap:4px;justify-items:center}
+.days b{font:700 clamp(40px,5.4vw,82px)/1 "Oleo Script",serif}
+.days span{font-size:15px;font-weight:600}
+.days em{font-style:normal;font-size:15px;font-weight:700;margin-top:8px}
+.days .open{background:var(--deep);color:#fff;box-shadow:0 26px 44px -20px #08351bcc}.days .open em{color:var(--gold)}
+@media(max-width:860px){.sched .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.days{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.days .open{grid-column:1/-1}.days div{border-radius:18px;padding-inline:4px}}
+</style>
+<section class="sched" id="sched"><div class="in">
+  <div><h2>Holiday schedule</h2><p class="lead">Closed December 31 to January 3. Sessions resume January 4, 2027.</p></div>
+  <div class="days">
+    <div><span>Thu, Dec</span><b>31</b><em>Closed</em></div><div><span>Fri, Jan</span><b>1</b><em>Closed</em></div><div><span>Sat, Jan</span><b>2</b><em>Closed</em></div><div><span>Sun, Jan</span><b>3</b><em>Closed</em></div><div class="open"><span>Mon, Jan</span><b>4</b><em>Open again</em></div>
+  </div>
 </div></section>
 
 <style>
 .rules{position:relative;border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;margin-top:calc(clamp(28px,4vw,56px)*-1);background:var(--wine);color:#fff;padding-block:clamp(80px,10vw,150px)}
 .rules .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 60px;margin-bottom:clamp(36px,5vw,70px)}
 .rules .top p{max-width:34ch}
-.rules li{position:relative;display:grid;grid-template-columns:clamp(52px,11vw,170px) minmax(0,1fr);align-items:baseline;padding-block:clamp(20px,2.5vw,34px);font-size:clamp(21px,3vw,42px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
-.rules li::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:#ffffff73;transform:scaleX(var(--l,1));transform-origin:left}
-.rules .num{color:var(--gold);font-size:1.35em;letter-spacing:0}
+.rules{background:radial-gradient(60% 40% at 90% 6%,#a3202b,#a3202b00),radial-gradient(60% 40% at 0 60%,#8c1620,#8c162000),var(--wine)}
+.rules ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.rules li{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:44px;min-height:330px;padding:clamp(22px,2.2vw,32px);border-radius:30px;background:linear-gradient(150deg,#ffffff2e,#ffffff0d);box-shadow:inset 0 0 0 1px #ffffff33;font-size:clamp(22px,2vw,29px);line-height:1.18;letter-spacing:-.02em;font-weight:600}
+.rules li:nth-child(n+4){grid-column:span 3;min-height:270px}
+.rules li::before{content:none}
+.rules li>div{display:flex;justify-content:space-between;align-items:flex-start;color:var(--gold)}
+.rules li svg{width:clamp(92px,9vw,132px)}
+.rules .num{font-size:30px;opacity:.85}
+@media(max-width:900px){.rules li,.rules li:nth-child(n+4){grid-column:span 3;min-height:250px}.rules li:last-child{grid-column:1/-1}}
+@media(max-width:600px){.rules ol{gap:12px}.rules li,.rules li:nth-child(n+4){grid-column:1/-1;min-height:0;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:18px;border-radius:24px}.rules li>div{flex:none}.rules li svg{width:74px}.rules .num{display:none}}
 .check{margin-top:clamp(50px,7vw,100px);background:#fff;color:var(--ink);border-radius:32px;padding:clamp(26px,4.4vw,64px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px)}
 .check h3{font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.035em}
 .check p{margin-top:14px}
@@ -277,11 +355,11 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 <section class="rules" id="rules"><div class="in">
   <div class="top"><h2>Reminders and rules</h2><p class="lead">Please read these before you take a slot. They are here to keep you safe.</p></div>
   <ol>
-    <li><span class="num">1</span><span>Clients with high blood pressure are not accepted.</span></li>
-    <li><span class="num">2</span><span>Clients with a heart condition are not accepted.</span></li>
-    <li><span class="num">3</span><span>Clients must be 70 years old or below.</span></li>
-    <li><span class="num">4</span><span>Clients with fever, contagious illness, open wounds, or recent surgery cannot be served.</span></li>
-    <li><span class="num">5</span><span>Rates are agreed upon before the service. Payment is made after the session.</span></li>
+    <li><div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 84a46 46 0 1 1 84 0"/><path d="M60 72L84 46"/><circle cx="60" cy="74" r="6"/><path d="M27 60l8 3M42 37l5 7M78 37l-5 7M93 60l-8 3"/></svg><span class="num">1</span></div><span class="t">Clients with high blood pressure are not accepted.</span></li>
+    <li><div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 102C24 76 14 56 20 38c7-20 32-20 40-2 8-18 33-18 40 2 6 18-4 38-40 64z"/><path d="M8 62h28l8-14 12 30 10-22 6 6h40"/></svg><span class="num">2</span></div><span class="t">Clients with a heart condition are not accepted.</span></li>
+    <li><div><svg viewBox="0 0 120 120"><text x="60" y="92" text-anchor="middle" font-family="Oleo Script,serif" font-weight="700" font-size="98" fill="currentColor">70</text></svg><span class="num">3</span></div><span class="t">Clients must be 70 years old or below.</span></li>
+    <li><div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 70V24a12 12 0 0 1 24 0v46a24 24 0 1 1-24 0z"/><path d="M60 44v40"/><circle cx="60" cy="88" r="9" fill="currentColor"/><path d="M84 26h14M84 42h9M84 58h14"/></svg><span class="num">4</span></div><span class="t">Clients with fever, contagious illness, open wounds, or recent surgery cannot be served.</span></li>
+    <li><div><svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="46"/><path d="M48 88V34h16a15 15 0 0 1 0 30H48M38 44h46M38 54h46"/></svg><span class="num">5</span></div><span class="t">Rates are agreed upon before the service. Payment is made after the session.</span></li>
   </ol>
   <div class="check" id="check">
     <div><h3>Can I book?</h3><p>Tap everything that applies to you now.</p>
@@ -305,8 +383,9 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
     <div class="tile"><a href="https://www.facebook.com/photo.php?fbid=122136772125371063" target="_blank" rel="noopener">See photo 4 on Facebook</a>
       <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D122136772125371063&amp;show_text=false&amp;width=268" title="Client photo 4 from Haplos Ginhawa on Facebook" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"></iframe></div>
   </div>
+  <div class="all"><a class="btn" href="https://www.facebook.com/profile.php?id=61591131912377&amp;sk=photos" target="_blank" rel="noopener">See all photos</a></div>
 </div></section>
-<style>@media(min-width:1240px){.photos .tile:nth-child(even){margin-top:56px;margin-bottom:-56px}.photos{padding-bottom:200px}.noembed .photos{padding-bottom:150px}}</style>
+<style>@media(min-width:1240px){.photos .tile:nth-child(even){margin-top:56px;margin-bottom:-56px}.photos .all{margin-top:128px}}</style>
 
 <style>
 .faq{background:#fff;padding-block:clamp(80px,10vw,150px) clamp(120px,14vw,200px)}
@@ -337,7 +416,11 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 .visit .in{position:relative}
 .visit .lead{margin-block:24px 34px;max-width:50ch}
 .act{display:flex;flex-wrap:wrap;gap:14px}
-.mark{color:var(--gold);font-size:min(14.4vw,250px);line-height:.9;white-space:nowrap;text-align:center;margin-top:clamp(70px,10vw,150px);padding-bottom:.17em}
+.me2{position:absolute;right:max(6%,calc(50% - 560px));bottom:-60px;height:min(94%,800px);width:auto;filter:drop-shadow(0 18px 40px #03180b)}
+.visit::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(#08351b00,#05250f)}
+.visit .in>*{max-width:56%}
+@media(max-width:860px){.visit .in>*{max-width:100%}.me2{right:50%;transform:translateX(50%);height:430px;bottom:0}.visit .mark{margin-top:380px}}
+.mark{position:relative;z-index:1;text-shadow:0 6px 40px #05250f99;color:var(--gold);font-size:min(14.4vw,250px);line-height:.9;white-space:nowrap;text-align:center;margin-top:clamp(70px,10vw,150px);padding-bottom:.17em}
 @media(max-width:700px){#leaf2{width:130%;right:-50%;top:0;opacity:.35}.act .btn{width:100%}}
 </style>
 <section class="visit" id="visit">
@@ -347,6 +430,7 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
     <p class="lead">The full address is on the booking page. For announcements and schedule changes, follow Haplos Ginhawa on Facebook.</p>
     <div class="act"><a class="btn" href="https://calendly.com/haplosginhawa/haplos-ginhawa-schedule" target="_blank" rel="noopener">Book your appointment</a><a class="btn ghost" href="https://www.facebook.com/profile.php?id=61591131912377" target="_blank" rel="noopener">Follow on Facebook</a></div>
   </div>
+  <img class="me2" src="hero.webp" width="360" height="712" alt="" loading="lazy">
   <p class="mark" aria-hidden="true">Haplos Ginhawa</p>
 </section>
 </main>
@@ -356,7 +440,7 @@ header .btn{min-height:46px;padding:8px 22px;font-size:16px;white-space:nowrap}
 <script>
 {
 // Holiday notice removes itself once sessions resume (Manila time)
-if (Date.now() >= Date.parse('2027-01-04T00:00:00+08:00')) document.getElementById('notice').remove();
+if (Date.now() >= Date.parse('2027-01-04T00:00:00+08:00')) for (const id of ['notice', 'sched']) document.getElementById(id).remove();
 
 const menu = document.getElementById('menu'), nav = document.getElementById('nav');
 const setMenu = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); };
@@ -369,6 +453,12 @@ for (const m of document.querySelectorAll('.media')) {
   for (const b of m.querySelectorAll('.move button')) b.addEventListener('click', () => go(+b.dataset.d));
   row.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(d); } });
 }
+
+// Step screens live in the phone on wide screens, and under each step on phones
+const lis = [...document.querySelectorAll('.steps li:not(.rail)')], scr = lis.map(l => l.querySelector('.scr')), glass = document.querySelector('.glass');
+const wideMq = matchMedia('(min-width:861px)'), place = () => scr.forEach((c, i) => (wideMq.matches ? glass : lis[i].querySelector('.txt')).append(c));
+window.showStep = n => { scr.forEach((c, i) => c.classList.toggle('now', i === n)); lis.forEach((l, i) => l.classList.toggle('cur', i === n)); };
+place(); wideMq.addEventListener('change', place); showStep(0);
 
 // Can I book? Mirrors the five written rules
 const chips = [...document.querySelectorAll('.chips button')], none = document.getElementById('none'), ans = document.getElementById('answer');
@@ -474,6 +564,47 @@ if (!still) {
   });
   sweep = .001; wake();
 }
+
+// The back: rows of a height field (head, shoulders, blades, spine), lit from the side
+const bk = document.getElementById('back'), b = bk.getContext('2d');
+const shape = [[0,.012],[.02,.05],[.06,.078],[.1,.083],[.14,.071],[.17,.058],[.2,.062],[.235,.115],[.27,.215],[.31,.278],[.36,.302],[.42,.294],[.48,.252],[.55,.226],[.66,.196],[.74,.192],[.85,.222],[1.02,.25]];
+const wide = v => { let i = 1; while (i < shape.length - 1 && shape[i][0] < v) i++; const [a, c] = [shape[i-1], shape[i]], t = Math.min(1, Math.max(0, (v - a[0]) / (c[0] - a[0]))), s = t*t*(3 - 2*t); return a[1] + (c[1] - a[1]) * s; };
+const hill = (x, y, cx, cy, rx, ry) => Math.exp(-(((x-cx)/rx)**2 + ((y-cy)/ry)**2));
+let BW = 0, BH = 0, press = .3;
+window.pressBack = p => { press = p; paintBack(); };
+function relief(x, v, w) {
+  const a = Math.abs(x), low = v > .24 ? Math.min(1, (v - .24) * 9) : 0;
+  let z = Math.sqrt(Math.max(0, 1 - (x/w)**2)) * Math.min(.075, w * .55);
+  z += .03 * hill(a, v, .125, .39, .062, .075) - .012 * hill(a, v, .07, .47, .03, .05);
+  z += .016 * hill(a, v, .05, .66, .03, .16) - .03 * low * Math.exp(-((x/.017)**2)) - .01 * hill(a, v, .055, .86, .018, .02);
+  return z;
+}
+function paintBack() {
+  if (!BW) return;
+  const small = BW <= 860, S = small ? BH * 1.0 : BH * 1.12, cx = small ? BW * .5 : BW * .72, top = small ? -BH * .02 : BH * .045;
+  const rows = small ? 78 : 104, cols = small ? 54 : 84, pv = .29 + press * .46, spread = .046 + .012 * Math.sin(press * 14);
+  const bins = Array.from({ length: 14 }, () => new Path2D()), hots = Array.from({ length: 6 }, () => new Path2D());  // batch by brightness: 20 strokes, not 9,000
+  b.clearRect(0, 0, BW, BH); b.lineCap = 'round';
+  for (let r = 1; r <= rows; r++) {
+    const v = r / rows, w = wide(v); let px = 0, py = 0, pz = 0;
+    if (top + v * S > BH + 40) break;
+    for (let c = 0; c <= cols; c++) {
+      const x = (c / cols * 2 - 1) * w, thumb = hill(Math.abs(x), v, spread, pv, .034, .034), aura = hill(x, v, 0, pv, .15, .1);
+      const z = relief(x, v, w) - thumb * .035 + aura * .008, X = cx + x * S, Y = top + (v - z * .62) * S;
+      if (c) {
+        const lit = Math.max(0, Math.min(1, .42 + (z - pz) / (2 * w / cols) * .62)), hot = Math.min(1, thumb * 1.1 + aura * .5);
+        const path = hot > .12 ? hots[Math.min(5, hot * 6 | 0)] : bins[Math.min(13, lit * 14 | 0)];
+        path.moveTo(px, py); path.lineTo(X, Y);
+      }
+      px = X; py = Y; pz = z;
+    }
+  }
+  bins.forEach((p, i) => { b.strokeStyle = `hsla(48 90% 54% / ${.16 + i / 13 * .66})`; b.lineWidth = small ? 1.05 : 1.35; b.stroke(p); });
+  hots.forEach((p, i) => { b.strokeStyle = `hsla(50 100% ${58 + i * 7}% / ${.7 + i * .06})`; b.lineWidth = 1.5 + i * .3; b.stroke(p); });
+}
+const rb = new ResizeObserver(() => { const r = bk.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); BW = bk.clientWidth; BH = bk.clientHeight; bk.width = BW*d; bk.height = BH*d; b.setTransform(d,0,0,d,0,0); paintBack(); });
+rb.observe(bk);
+
 }
 </script>
 <script>
@@ -481,26 +612,31 @@ if (!still) {
 if (window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
+  gsap.ticker.lagSmoothing(0);               // slow phones catch up with the scroll instead of trailing it
   const mm = gsap.matchMedia(), each = (s, f) => gsap.utils.toArray(s).forEach(f);
 
   mm.add('(prefers-reduced-motion:no-preference)', () => {
     document.documentElement.classList.add('live');
 
-    // Vein draws and the line lights up word by word
-    const vein = gsap.timeline({ scrollTrigger: { trigger: '.ugat', start: 'top 75%', end: 'bottom 85%', scrub: .8 } });
-    each('.ugat path', (p, i) => vein.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', duration: i ? .45 : 1 }, i ? .1 + i * .09 : 0));
-    gsap.fromTo('.say b', { opacity: .2 }, { opacity: 1, stagger: .5, ease: 'none', scrollTrigger: { trigger: '.say', start: 'top 82%', end: 'bottom 62%', scrub: .5 } });
+    // The back: thumbs travel down the spine while the line lights up
+    const p = { v: 0 }, hilot = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.ugat', start: 'top 60%', end: 'bottom bottom', scrub: .7 } });
+    hilot.to(p, { v: 1, duration: 3, onUpdate: () => pressBack(p.v) }, 0).fromTo('.say b', { opacity: .2 }, { opacity: 1, duration: .55, stagger: .85 }, .35);
+    gsap.fromTo('#back', { scale: .92 }, { scale: 1.1, transformOrigin: '70% 40%', ease: 'none', scrollTrigger: { trigger: '.ugat', start: 'top bottom', end: 'bottom bottom', scrub: 1 } });
 
     // Section titles glide in with the scroll
-    each('.know h2,.media h2,.steps h2,.rules h2,.faq h2,.visit h2', h => gsap.from(h, { y: innerWidth < 860 ? 18 : 46, opacity: .15, ease: 'none', scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 68%', scrub: .6 } }));
+    each('.know h2,.media h2,.steps h2,.sched h2,.rules h2,.faq h2,.visit h2', h => gsap.from(h, { y: innerWidth < 860 ? 14 : 24, opacity: .3, ease: 'none', scrollTrigger: { trigger: h, start: 'top 98%', end: 'top 68%', scrub: .6 } }));
 
     // Booking steps: the rail fills and each number switches on
     gsap.fromTo('.rail i', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.steps ol', start: 'top 62%', end: 'bottom 68%', scrub: .4 } });
-    each('.steps li', li => ScrollTrigger.create({ trigger: li, start: 'top 64%', end: 'max', toggleClass: 'on' }));
+    each('.steps li:not(.rail)', (li, i) => {
+      ScrollTrigger.create({ trigger: li, start: 'top 64%', end: 'max', toggleClass: 'on' });
+      ScrollTrigger.create({ trigger: li, start: i ? 'top 58%' : 'top bottom', end: 'bottom 58%', onToggle: t => t.isActive && showStep(i) });
+    });
+    gsap.from('.days div', { y: 90, rotation: i => (i - 2) * 5, stagger: .12, ease: 'none', scrollTrigger: { trigger: '.days', start: 'top 100%', end: 'top 62%', scrub: .6 } });
+    gsap.fromTo('.me2', { y: 130 }, { y: 0, ease: 'none', scrollTrigger: { trigger: '.visit', start: 'top 80%', end: 'bottom bottom', scrub: .8 } });
 
-    // Rules: the line rules itself across, text stays readable throughout
-    each('.rules li', li => gsap.fromTo(li, { '--l': 0 }, { '--l': 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 98%', end: 'top 66%', scrub: .5 } }));
-    gsap.from('.rules li span:last-child', { x: innerWidth < 860 ? 10 : 60, stagger: .2, ease: 'none', scrollTrigger: { trigger: '.rules ol', start: 'top 95%', end: 'center 65%', scrub: .6 } });
+    // Rule cards tip up into place
+    each('.rules li', li => gsap.from(li, { y: 60, rotationX: -14, transformPerspective: 900, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: { trigger: li, start: 'top 104%', end: 'top 70%', scrub: .5 } }));
 
     // Tiles settle into place, and the clock sweeps out two hours
     each('.bento>div', (t, i) => gsap.from(t, { y: 90 + i * 22, scale: .94, ease: 'none', scrollTrigger: { trigger: t, start: 'top 105%', end: 'top 60%', scrub: .6 } }));
@@ -522,7 +658,12 @@ if (window.gsap && window.ScrollTrigger) {
     gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.hero', start: 'top top+=72', end: 'bottom top', scrub: .6 } })
       .to('#leaf', { scale: 1.28, rotation: 7, transformOrigin: '75% 60%' }, 0)
       .to('.me', { yPercent: 9, scale: 1.05, transformOrigin: '50% 100%' }, 0)
+      .to('.f1', { y: -150 }, 0).to('.f2', { y: -70 }, 0)
       .to('.hero .in', { y: -110, opacity: .1 }, 0);
+  });
+
+  mm.add('(prefers-reduced-motion:no-preference) and (min-width:861px)', () => {
+    gsap.fromTo('.body', { rotationY: -20, rotationX: 7 }, { rotationY: 14, rotationX: -3, ease: 'none', scrollTrigger: { trigger: '.path', start: 'top bottom', end: 'bottom bottom', scrub: .8 } });
   });
 
   // Wide screens: reels fan out like a hand of cards, photos drift at two speeds
